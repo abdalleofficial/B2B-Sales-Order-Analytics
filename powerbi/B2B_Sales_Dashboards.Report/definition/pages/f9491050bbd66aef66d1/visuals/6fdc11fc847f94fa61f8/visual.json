@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6fdc11fc847f94fa61f8",
   "position": {
-    "x": 24,
-    "y": 656,
+    "x": 296,
+    "y": 678,
     "z": 13000,
-    "height": 372,
-    "width": 928,
-    "tabOrder": 13000
+    "height": 386,
+    "width": 797,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "lineChart",
@@ -75,5 +75,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8933d2e78be9ea095f4e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "calendar"
+              }
+            },
+            "Property": "MonthStart"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7531ba1ed39b48b53d5a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Gross Margin %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

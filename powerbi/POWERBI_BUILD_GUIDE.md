@@ -17,10 +17,10 @@ Files in this folder:
 |---|---|
 | `power_query/00_ProjectFolder.m` | The project-folder parameter (change it if the folder moves) |
 | `power_query/01_orders.m` … `10_Measures.m` | One Power Query script per table, with correct data types |
-| `measures.dax` | All 58 DAX measures, added in one go through DAX query view |
+| `measures.dax` | All 60 DAX measures, added in one go through DAX query view |
 | `b2b_theme.json` | Colour and font theme, same colours as the EDA charts |
 
-Start a **new** report (File → New) rather than editing the older `datamodel0.pbix`, so the model matches the cleaned data exactly. Save it as `powerbi/B2B_Sales_Dashboards.pbix`.
+**Status:** the finished report has been built and saved as `powerbi/B2B_Sales_Dashboards.pbip` (project format, text files) and `powerbi/B2B_Sales_Dashboards.pbix` (single file). Open either one; this guide documents how it was built and how to rebuild it.
 
 ---
 

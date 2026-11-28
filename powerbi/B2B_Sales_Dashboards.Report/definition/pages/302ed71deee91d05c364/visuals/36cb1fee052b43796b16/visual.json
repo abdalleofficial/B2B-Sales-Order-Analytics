@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "36cb1fee052b43796b16",
   "position": {
-    "x": 1114,
+    "x": 1232,
     "y": 16,
     "z": 3000,
     "height": 76,
-    "width": 250,
-    "tabOrder": 3000
+    "width": 215,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -16,7 +16,16 @@
         "Values": {
           "projections": [
             {
-              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "calendar" } }, "Property": "Year" } },
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calendar"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
               "queryRef": "calendar.Year",
               "nativeQueryRef": "Year",
               "active": true
@@ -26,14 +35,134 @@
       }
     },
     "objects": {
-      "data": [ { "properties": { "mode": { "expr": { "Literal": { "Value": "'Dropdown'" } } } } } ],
-      "header": [ { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } } ],
-      "selection": [ { "properties": { "selectAllCheckboxEnabled": { "expr": { "Literal": { "Value": "true" } } }, "singleSelect": { "expr": { "Literal": { "Value": "false" } } }, "strictSingleSelect": { "expr": { "Literal": { "Value": "false" } } } } } ],
-      "items": [ { "properties": { "fontSize": { "expr": { "Literal": { "Value": "11D" } } } } } ]
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "selectAllCheckboxEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "strictSingleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {}
+        }
+      ]
     },
     "visualContainerObjects": {
-      "title": [ { "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "text": { "expr": { "Literal": { "Value": "'Year'" } } }, "fontSize": { "expr": { "Literal": { "Value": "10D" } } }, "bold": { "expr": { "Literal": { "Value": "true" } } } } } ],
-      "padding": [ { "properties": { "top": { "expr": { "Literal": { "Value": "6D" } } }, "bottom": { "expr": { "Literal": { "Value": "6D" } } }, "left": { "expr": { "Literal": { "Value": "10D" } } }, "right": { "expr": { "Literal": { "Value": "10D" } } } } } ]
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Year'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "syncGroup": {
       "groupName": "Year",
@@ -46,13 +175,49 @@
     "filters": [
       {
         "name": "yearHasOrders",
-        "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Total Orders" } },
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Orders"
+          }
+        },
         "type": "Advanced",
         "filter": {
           "Version": 2,
-          "From": [ { "Name": "_", "Entity": "_Measures", "Type": 0 } ],
+          "From": [
+            {
+              "Name": "_",
+              "Entity": "_Measures",
+              "Type": 0
+            }
+          ],
           "Where": [
-            { "Condition": { "Comparison": { "ComparisonKind": 1, "Left": { "Measure": { "Expression": { "SourceRef": { "Source": "_" } }, "Property": "Total Orders" } }, "Right": { "Literal": { "Value": "0L" } } } } }
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "_"
+                        }
+                      },
+                      "Property": "Total Orders"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0L"
+                    }
+                  }
+                }
+              }
+            }
           ]
         }
       }

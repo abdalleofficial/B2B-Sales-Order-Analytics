@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c72061aea019b0daf9f1",
   "position": {
-    "x": 1282,
-    "y": 240,
+    "x": 1377,
+    "y": 245,
     "z": 13000,
-    "height": 400,
-    "width": 613,
-    "tabOrder": 13000
+    "height": 416,
+    "width": 527,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "clusteredBarChart",

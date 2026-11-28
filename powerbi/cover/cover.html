@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Cover</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif}
+  body{background:
+      radial-gradient(1200px 700px at 78% 18%, rgba(79,91,234,.55), transparent 60%),
+      radial-gradient(900px 600px at 10% 85%, rgba(6,174,212,.28), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(122,90,248,.35), transparent 65%),
+      linear-gradient(160deg,#070B24 0%,#0E1544 45%,#141B5C 75%,#0A0F33 100%);position:relative;color:#fff}
+  svg.bg{position:absolute;inset:0}
+  .title{position:absolute;top:150px;width:100%;text-align:center}
+  .eyebrow{font-size:20px;letter-spacing:6px;font-weight:600;color:#A5ABF5;text-transform:uppercase}
+  h1{font-size:92px;font-weight:800;letter-spacing:-1px;margin-top:14px;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+  h2{font-size:84px;font-weight:800;margin-top:-8px;background:linear-gradient(90deg,#7DD3FC,#A5ABF5);-webkit-background-clip:text;color:transparent}
+  .bar{width:120px;height:6px;border-radius:6px;margin:26px auto 0;background:linear-gradient(90deg,#4F5BEA,#06AED4)}
+  .sub{margin-top:22px;font-size:22px;color:#C9CCDA}
+  .cards{position:absolute;top:600px;left:120px;display:flex;gap:24px}
+  .card{width:260px;height:300px;border-radius:22px;overflow:hidden;position:relative;
+        background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+        box-shadow:0 20px 50px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+  .art{height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .art svg{width:96px;height:96px;position:relative}
+  .lab{height:110px;padding:0 22px;display:flex;align-items:center;gap:14px;background:rgba(7,11,36,.55)}
+  .ic{width:42px;height:42px;border-radius:12px;background:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
+  .ic svg{width:24px;height:24px}
+  .name{font-size:19px;font-weight:700;line-height:1.2;flex:1}
+  .arrow{font-size:24px;color:#C9CCDA}
+  .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--c)}
+  .hint{position:absolute;top:922px;width:100%;text-align:center;font-size:16px;color:#8C92B8;letter-spacing:.5px}
+  .team{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);padding:14px 36px;border-radius:16px;
+        background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);text-align:center}
+  .by{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#A5ABF5;font-weight:600}
+  .names{margin-top:8px;display:flex;align-items:center;gap:22px;font-size:19px;font-weight:600;color:#fff;white-space:nowrap}
+  .names em{font-style:normal;font-weight:400;color:#9EA4C8;margin-left:6px;font-size:16px}
+  .names i{width:5px;height:5px;border-radius:50%;background:#4F5BEA;display:inline-block}
+</style></head><body>
+<svg class="bg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="g"><stop offset="0" stop-color="#9FE7FF"/><stop offset="1" stop-color="#9FE7FF" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff" opacity=".07"/></pattern></defs>
+  <rect width="1920" height="1080" fill="url(#dots)"/>
+  <g fill="none" stroke="#7DD3FC" stroke-opacity=".35" stroke-width="1.6">
+    <path d="M1280 330 Q1450 120 1680 250"/><path d="M1680 250 Q1800 330 1860 470"/>
+    <path d="M1280 330 Q1500 420 1620 520"/><path d="M1400 170 Q1560 90 1760 140"/>
+    <path d="M140 460 Q300 300 520 380"/><path d="M60 300 Q200 220 330 250"/>
+  </g>
+  <g>
+    <circle cx="1280" cy="330" r="22" fill="url(#g)"/><circle cx="1680" cy="250" r="26" fill="url(#g)"/>
+    <circle cx="1860" cy="470" r="20" fill="url(#g)"/><circle cx="1620" cy="520" r="22" fill="url(#g)"/>
+    <circle cx="1400" cy="170" r="18" fill="url(#g)"/><circle cx="1760" cy="140" r="20" fill="url(#g)"/>
+    <circle cx="140" cy="460" r="20" fill="url(#g)"/><circle cx="520" cy="380" r="22" fill="url(#g)"/>
+    <circle cx="60" cy="300" r="16" fill="url(#g)"/><circle cx="330" cy="250" r="18" fill="url(#g)"/>
+  </g>
+  <g fill="#E0F7FF"><circle cx="1280" cy="330" r="4"/><circle cx="1680" cy="250" r="4"/><circle cx="1860" cy="470" r="4"/><circle cx="1620" cy="520" r="4"/><circle cx="1400" cy="170" r="3.5"/><circle cx="1760" cy="140" r="3.5"/><circle cx="140" cy="460" r="4"/><circle cx="520" cy="380" r="4"/><circle cx="60" cy="300" r="3"/><circle cx="330" cy="250" r="3.5"/></g>
+</svg>
+
+<div class="title">
+  <div class="eyebrow">B2B Sales &amp; Order Analytics</div>
+  <h1>Sales Performance</h1>
+  <h2>Dashboard</h2>
+  <div class="bar"></div>
+  <div class="sub">Orders · Customers · Products · Regions · Collections &nbsp;|&nbsp; Jan 2025 – Oct 2026</div>
+</div>
+
+<div class="cards" id="cards"></div>
+<script>
+const V = (location.hash||'#a').slice(1);
+const cards = [
+ {n:'Sales Overview', c:'#4F5BEA',
+  ic:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  a:'<path d="M14 66 L34 46 L50 54 L82 22"/><path d="M66 22h16v16"/><path d="M10 82h76"/>',
+  b:'<rect x="10" y="56" width="11" height="26" rx="3" fill="C" opacity=".35"/><rect x="27" y="46" width="11" height="36" rx="3" fill="C" opacity=".5"/><rect x="44" y="50" width="11" height="32" rx="3" fill="C" opacity=".65"/><rect x="61" y="34" width="11" height="48" rx="3" fill="C" opacity=".8"/><rect x="78" y="22" width="11" height="60" rx="3" fill="C"/><polyline points="15,44 32,34 49,38 66,22 83,10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {n:'Customer Analytics', c:'#12B76A',
+  ic:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 4a4 4 0 0 1 0 8M22 21c0-3-2-6-5-7"/>',
+  a:'<circle cx="38" cy="32" r="13"/><path d="M14 80c0-14 11-24 24-24s24 10 24 24"/><path d="M62 20a13 13 0 0 1 0 25"/><path d="M84 80c0-11-6-19-15-22"/>',
+  b:'<rect x="10" y="12" width="76" height="11" rx="5" fill="C"/><rect x="10" y="30" width="62" height="11" rx="5" fill="C" opacity=".8"/><rect x="10" y="48" width="48" height="11" rx="5" fill="C" opacity=".6"/><rect x="10" y="66" width="34" height="11" rx="5" fill="C" opacity=".45"/>'},
+ {n:'Product Analytics', c:'#F79009',
+  ic:'<path d="M12 2 21 7v10l-9 5-9-5V7z M3 7l9 5 9-5M12 12v10"/>',
+  a:'<path d="M48 10 84 28v40L48 86 12 68V28z"/><path d="M12 28l36 18 36-18M48 46v40"/><path d="M30 19l36 18"/>',
+  b:'<circle cx="48" cy="48" r="30" fill="none" stroke="C" stroke-opacity=".25" stroke-width="14"/><circle cx="48" cy="48" r="30" fill="none" stroke="C" stroke-width="14" stroke-dasharray="110 189" transform="rotate(-90 48 48)"/><circle cx="48" cy="48" r="30" fill="none" stroke="#FEC84B" stroke-width="14" stroke-dasharray="45 189" stroke-dashoffset="-112" transform="rotate(-90 48 48)"/>'},
+ {n:'Regional Sales', c:'#06AED4',
+  ic:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  a:'<circle cx="48" cy="48" r="36"/><path d="M12 48h72"/><path d="M48 12c14 12 14 60 0 72"/><path d="M48 12c-14 12-14 60 0 72"/>',
+  b:'<polyline points="8,60 24,48 40,54 56,36 72,42 88,24" fill="none" stroke="C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="8,74 24,66 40,70 56,58 72,62 88,50" fill="none" stroke="C" stroke-opacity=".45" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="24" r="5" fill="#fff"/>'},
+ {n:'Order Management', c:'#7A5AF8',
+  ic:'<path d="M1 6h13v10H1zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+  a:'<path d="M6 26h50v40H6z"/><path d="M56 38h16l16 16v12H56z"/><circle cx="24" cy="70" r="8"/><circle cx="72" cy="70" r="8"/>',
+  b:'<rect x="8" y="50" width="10" height="32" rx="3" fill="C" opacity=".45"/><rect x="22" y="38" width="10" height="44" rx="3" fill="C" opacity=".6"/><rect x="36" y="26" width="10" height="56" rx="3" fill="C"/><rect x="50" y="18" width="10" height="64" rx="3" fill="C"/><rect x="64" y="32" width="10" height="50" rx="3" fill="C" opacity=".7"/><rect x="78" y="48" width="10" height="34" rx="3" fill="C" opacity=".5"/>'},
+ {n:'Collections & Inventory', c:'#EE46BC',
+  ic:'<rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20M16 15h2"/>',
+  a:'<rect x="10" y="22" width="76" height="54" rx="10"/><path d="M10 38h76"/><path d="M62 58h10"/>',
+  b:'<circle cx="48" cy="48" r="30" fill="none" stroke="C" stroke-opacity=".25" stroke-width="12"/><circle cx="48" cy="48" r="30" fill="none" stroke="C" stroke-width="12" stroke-linecap="round" stroke-dasharray="166 189" transform="rotate(-90 48 48)"/><text x="48" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Segoe UI">88%</text>'}
+];
+document.getElementById('cards').innerHTML = cards.map(k => {
+  const art = V==='b'
+    ? `<svg viewBox="0 0 96 96">${k.b.replace(/"C"/g,'"'+k.c+'"')}</svg>`
+    : `<svg viewBox="0 0 96 96" fill="none" stroke="${k.c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${k.a}</svg>`;
+  return `<div class="card" style="--c:${k.c}"><div class="art">${art}</div>
+  <div class="lab"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${k.ic}</svg></div>
+  <div class="name">${k.n.replace('&','&amp;')}</div><div class="arrow">→</div></div></div>`;
+}).join('');
+</script>
+<div class="hint">Click a card to open that page</div>
+<div class="team">
+  <div class="by">Prepared by</div>
+  <div class="names">
+    <span>Abdillahi Mahdi Ibrahim <em>25SCSE2160065</em></span><i></i>
+    <span>Sonu Kumar <em>25SCSE2160050</em></span><i></i>
+    <span>Chattu Joel Raj <em>25SCSE2160057</em></span>
+  </div>
+</div>
+</body></html>

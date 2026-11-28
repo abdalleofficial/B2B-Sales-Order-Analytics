@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8b2021451ee7a9a34c9a",
   "position": {
-    "x": 24,
-    "y": 16,
+    "x": 296,
+    "y": 12,
     "z": 1000,
-    "height": 44,
-    "width": 1000,
-    "tabOrder": 1000
+    "height": 58,
+    "width": 859,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,8 +21,8 @@
                   {
                     "value": "Customer Analytics",
                     "textStyle": {
-                      "fontSize": "22pt",
-                      "color": "#191919",
+                      "fontSize": "28pt",
+                      "color": "#111827",
                       "fontWeight": "bold"
                     }
                   }

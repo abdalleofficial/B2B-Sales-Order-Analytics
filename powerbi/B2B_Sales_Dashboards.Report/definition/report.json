@@ -68,6 +68,11 @@
           "name": "B2B_Sales_Analytics7723876666916455.json",
           "path": "B2B_Sales_Analytics7723876666916455.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "HomeCover7723876666916455.png",
+          "path": "HomeCover7723876666916455.png",
+          "type": "Image"
         }
       ]
     }

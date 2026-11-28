@@ -141,11 +141,6 @@ table _Measures
 		displayFolder: 2 Customers
 		lineageTag: 9c9179d2-a22b-4a9e-b29e-9e45e190581d
 
-	measure Customers = CALCULATE ( COUNTROWS ( customers ), orders )
-		formatString: #,0
-		displayFolder: 2 Customers
-		lineageTag: 3f6a1c2e-7b4d-4e8a-9c51-2d7e8b0f4a61
-
 	measure 'At-Risk Customers' = CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "At risk (were frequent)", orders )
 		formatString: #,0
 		displayFolder: 2 Customers
@@ -305,6 +300,11 @@ table _Measures
 		formatString: #,0
 		displayFolder: 3 Products
 		lineageTag: cc5f2dd9-6728-4847-8f0a-e7380b76abda
+
+	measure Customers = CALCULATE ( COUNTROWS ( customers ), orders )
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: 3f6a1c2e-7b4d-4e8a-9c51-2d7e8b0f4a61
 
 	column Placeholder
 		dataType: string
