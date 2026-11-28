@@ -1,0 +1,401 @@
+CustomerID,CustomerName,Segment,Recency,Frequency,Monetary,R,F,M,RFMGroup
+1064,Sterling Commerce,Enterprise,1,891,5579621.42,4,4,4,Champions
+1145,Orbit Group,Enterprise,1,700,4336759.78,4,4,4,Champions
+1242,Momentum Commerce,Enterprise,1,604,3876674.05,4,4,4,Champions
+1378,Meridian Logistics,Mid-Market,2,353,2257395.58,4,4,4,Champions
+1391,Vertex Holdings,Enterprise,1,361,2216301.57,4,4,4,Champions
+1106,Fusion Retail,SMB,2,367,2182553.32,4,4,4,Champions
+1013,Fusion Logistics,Mid-Market,4,319,1987183.93,3,4,4,Champions
+1230,Quantum Group,Enterprise,2,293,1840175.83,4,4,4,Champions
+1126,Zenith Trading,Enterprise,3,283,1784201.17,4,4,4,Champions
+1112,Ember Group,Mid-Market,4,269,1754452.09,3,4,4,Champions
+1282,Kestrel Distribution,SMB,3,277,1709581.51,4,4,4,Champions
+1150,Redwood Industries,Enterprise,2,266,1638866.3,4,4,4,Champions
+1303,Pioneer Retail,SMB,1,239,1568120.98,4,4,4,Champions
+1357,Catalyst Trading,Mid-Market,1,242,1538832.74,4,4,4,Champions
+1026,Zenith Holdings,SMB,1,225,1472314.5,4,4,4,Champions
+1196,Horizon Trading,Mid-Market,1,232,1463672.98,4,4,4,Champions
+1070,Vertex Partners,Mid-Market,3,215,1429603.1,4,4,4,Champions
+1253,Pioneer Trading,SMB,1,231,1401656.81,4,4,4,Champions
+1296,Harbor Industries,Enterprise,4,217,1354286.28,3,4,4,Champions
+1208,Pinnacle Logistics,Mid-Market,1,200,1347360.62,4,4,4,Champions
+1181,Horizon Partners,Mid-Market,3,178,1209288.48,4,4,4,Champions
+1326,Falcon Distribution,Mid-Market,5,188,1203804.08,3,4,4,Champions
+1312,Polaris Retail,Mid-Market,3,198,1177008.39,4,4,4,Champions
+1255,Granite Partners,SMB,16,183,1153694.47,2,4,4,At risk (were frequent)
+1221,Bluestone Trading,Mid-Market,1,190,1152008.85,4,4,4,Champions
+1395,Sterling Retail,Enterprise,3,194,1125887.58,4,4,4,Champions
+1067,Sterling Logistics,Mid-Market,9,163,1121476.46,2,4,4,At risk (were frequent)
+1074,Catalyst Holdings,SMB,18,177,1119588.45,2,4,4,At risk (were frequent)
+1143,Zenith Retail,Mid-Market,10,184,1101105.98,2,4,4,At risk (were frequent)
+1333,Falcon Industries,Mid-Market,2,166,1094283.5,4,4,4,Champions
+1156,Lumen Holdings,SMB,11,161,1088042.6,2,4,4,At risk (were frequent)
+1141,Delta Partners,Enterprise,3,169,1060827.28,4,4,4,Champions
+1203,Falcon Commerce,Mid-Market,5,163,1039080.11,3,4,4,Champions
+1117,Bluestone Commerce,Enterprise,6,175,1012922.95,3,4,4,Champions
+1031,Apex Trading,SMB,7,166,995280.46,3,4,4,Champions
+1003,Nova Retail,Mid-Market,2,157,991624.62,4,4,4,Champions
+1314,Delta Distribution,Mid-Market,8,166,973591.72,3,4,4,Champions
+1342,Redwood Distribution,Mid-Market,4,146,966906.12,3,4,4,Champions
+1059,Quantum Supply,Mid-Market,1,152,964679.58,4,4,4,Champions
+1080,Unity Industries,Mid-Market,1,143,964007.31,4,4,4,Champions
+1127,Harbor Holdings,Mid-Market,4,147,941495.64,3,4,4,Champions
+1030,Pinnacle Commerce,SMB,3,134,929043.13,4,4,4,Champions
+1371,Northstar Trading,Mid-Market,3,153,919170.11,4,4,4,Champions
+1249,Delta Logistics,Mid-Market,1,138,916716.99,4,4,4,Champions
+1343,Delta Supply,SMB,7,140,916438.68,3,4,4,Champions
+1172,Vanguard Commerce,Mid-Market,3,152,910629.15,4,4,4,Champions
+1153,Fusion Trading,Mid-Market,4,145,907416.94,3,4,4,Champions
+1139,Granite Holdings,SMB,5,138,895857.53,3,4,4,Champions
+1339,Kestrel Group,Enterprise,3,154,884610.34,4,4,4,Champions
+1138,Atlas Trading,SMB,2,150,883470.37,4,4,4,Champions
+1216,Oakridge Retail,SMB,2,138,858553.99,4,4,4,Champions
+1081,Evergreen Logistics,Mid-Market,3,144,849688.63,4,4,4,Champions
+1184,Ember Holdings,Enterprise,1,127,847542.26,4,4,4,Champions
+1007,Vanguard Holdings,Mid-Market,1,125,834620.21,4,4,4,Champions
+1047,Fusion Distribution,SMB,8,115,828586.66,3,4,4,Champions
+1180,Polaris Trading,Mid-Market,2,131,818728.3,4,4,4,Champions
+1103,Oakridge Partners,SMB,5,126,809549.98,3,4,4,Champions
+1157,Kestrel Logistics,SMB,8,130,794187.05,3,4,4,Champions
+1093,Atlas Partners,SMB,6,131,783126.7000000001,3,4,4,Champions
+1012,Apex Commerce,Enterprise,5,115,780888.97,3,4,4,Champions
+1131,Fusion Holdings,Mid-Market,2,127,769915.38,4,4,4,Champions
+1191,Harbor Partners,SMB,2,127,767295.49,4,4,4,Champions
+1387,Bluestone Holdings,Enterprise,7,124,744856.73,3,4,4,Champions
+1049,Apex Group,Mid-Market,2,128,741900.7,4,4,4,Champions
+1020,Cascade Partners,Mid-Market,27,106,732045.01,1,4,4,At risk (were frequent)
+1256,Beacon Distribution,SMB,5,118,728211.58,3,4,4,Champions
+1328,Ember Supply,SMB,1,131,722329.16,4,4,4,Champions
+1288,Unity Commerce,Mid-Market,4,122,709299.24,3,4,4,Champions
+1279,Harbor Commerce,Enterprise,4,114,708659.01,3,4,4,Champions
+1039,Zenith Group,SMB,1,120,704342.14,4,4,4,Champions
+1130,Polaris Group,Mid-Market,7,106,699180.32,3,4,4,Champions
+1040,Beacon Group,Mid-Market,1,99,696715.82,4,4,4,Champions
+1264,Beacon Partners,SMB,5,128,694626.1,3,4,4,Champions
+1310,Orbit Commerce,Mid-Market,2,105,690669.94,4,4,4,Champions
+1152,Orbit Partners,SMB,2,114,687064.42,4,4,4,Champions
+1385,Quantum Commerce,Enterprise,4,110,683394.65,3,4,4,Champions
+1178,Summit Trading,SMB,4,110,673532.62,3,4,4,Champions
+1186,Momentum Retail,SMB,7,113,670118.54,3,4,4,Champions
+1004,Catalyst Industries,Mid-Market,2,103,668352.0,4,4,4,Champions
+1396,Meridian Distribution,SMB,2,110,663077.73,4,4,4,Champions
+1044,Horizon Supply,SMB,7,92,660179.94,3,4,4,Champions
+1053,Summit Group,Enterprise,1,119,659610.92,4,4,4,Champions
+1224,Lumen Partners,Mid-Market,4,104,651252.4,3,4,4,Champions
+1114,Monarch Logistics,Mid-Market,3,98,648015.92,4,4,4,Champions
+1297,Pioneer Commerce,Mid-Market,4,102,647152.52,3,4,4,Champions
+1358,Polaris Commerce,Mid-Market,8,110,641571.74,3,4,4,Champions
+1154,Granite Logistics,Enterprise,5,103,631936.93,3,4,4,Champions
+1085,Horizon Distribution,SMB,7,104,604900.17,3,4,4,Champions
+1094,Falcon Retail,Enterprise,3,100,604265.65,4,4,4,Champions
+1205,Polaris Supply,SMB,16,93,593464.6900000001,2,4,4,At risk (were frequent)
+1305,Ironwood Distribution,Mid-Market,3,90,587447.08,4,4,4,Champions
+1028,Summit Partners,SMB,6,96,585939.54,3,4,4,Champions
+1348,Delta Commerce,Mid-Market,1,89,579478.23,4,3,4,Champions
+1239,Redwood Retail,SMB,2,88,578533.36,4,3,4,Champions
+1388,Granite Commerce,Mid-Market,3,91,574057.59,4,4,4,Champions
+1307,Apex Supply,Mid-Market,7,98,572849.52,3,4,4,Champions
+1257,Bluestone Group,Enterprise,10,92,570373.53,2,4,4,At risk (were frequent)
+1271,Northstar Group,Enterprise,6,84,569801.62,3,3,4,Champions
+1335,Evergreen Trading,SMB,12,92,569564.34,2,4,4,At risk (were frequent)
+1292,Orbit Industries,Mid-Market,5,87,558717.33,3,3,4,Champions
+1113,Momentum Supply,Enterprise,3,98,556835.68,4,4,3,Champions
+1344,Horizon Retail,Mid-Market,13,97,550725.81,2,4,3,At risk (were frequent)
+1140,Cascade Distribution,SMB,9,81,542868.66,2,3,3,At risk (were frequent)
+1109,Bluestone Retail,Enterprise,23,91,541380.63,1,4,3,At risk (were frequent)
+1092,Keystone Group,Enterprise,7,79,536822.85,3,3,3,Champions
+1360,Ember Industries,Mid-Market,21,86,530893.76,2,3,3,At risk (were frequent)
+1398,Sterling Group,Enterprise,6,78,528829.9,3,3,3,Champions
+1005,Cascade Commerce,Mid-Market,5,68,522870.47000000003,3,3,3,Champions
+1190,Nova Commerce,Mid-Market,2,84,520593.0,4,3,3,Champions
+1019,Zenith Distribution,SMB,2,80,520003.52,4,3,3,Champions
+1082,Ember Partners,Enterprise,2,73,519148.01,4,3,3,Champions
+1125,Oakridge Distribution,Mid-Market,5,86,517947.53,3,3,3,Champions
+1033,Meridian Supply,Enterprise,6,81,517683.36,3,3,3,Champions
+1023,Keystone Logistics,SMB,10,82,515330.0,2,3,3,At risk (were frequent)
+1212,Ironwood Commerce,Enterprise,6,86,511856.64,3,3,3,Champions
+1383,Pinnacle Industries,Enterprise,2,81,509741.64,4,3,3,Champions
+1289,Keystone Industries,SMB,9,79,509494.24,2,3,3,At risk (were frequent)
+1199,Aurora Trading,SMB,9,90,509219.48,2,4,3,At risk (were frequent)
+1268,Vertex Trading,Mid-Market,2,75,507054.31,4,3,3,Champions
+1330,Falcon Holdings,Enterprise,22,82,506632.08,1,3,3,At risk (were frequent)
+1162,Horizon Commerce,SMB,5,80,495582.06,3,3,3,Champions
+1369,Redwood Partners,Mid-Market,9,70,495095.67,2,3,3,At risk (were frequent)
+1100,Vanguard Supply,Mid-Market,4,74,483851.81,3,3,3,Champions
+1251,Titan Logistics,Mid-Market,13,70,481272.3,2,3,3,At risk (were frequent)
+1377,Zenith Commerce,Enterprise,2,84,478715.16,4,3,3,Champions
+1233,Quantum Retail,Enterprise,2,74,473613.22000000003,4,3,3,Champions
+1246,Meridian Holdings,Mid-Market,2,70,472760.68,4,3,3,Champions
+1017,Cascade Group,Mid-Market,2,76,471331.39,4,3,3,Champions
+1144,Lumen Logistics,SMB,4,69,460706.41000000003,3,3,3,Champions
+1284,Pioneer Industries,Mid-Market,11,79,459169.43,2,3,3,At risk (were frequent)
+1065,Orbit Supply,Mid-Market,20,73,459026.6,2,3,3,At risk (were frequent)
+1034,Momentum Group,Mid-Market,3,76,458138.02999999997,4,3,3,Champions
+1236,Bluestone Distribution,Enterprise,29,68,456066.97000000003,1,3,3,At risk (were frequent)
+1183,Crescent Supply,SMB,4,75,453916.98,3,3,3,Champions
+1036,Vanguard Logistics,SMB,18,72,453872.85,2,3,3,At risk (were frequent)
+1046,Meridian Partners,SMB,2,74,452288.27,4,3,3,Champions
+1148,Harbor Group,Enterprise,11,78,445055.59,2,3,3,At risk (were frequent)
+1055,Pioneer Partners,Enterprise,2,70,442500.29,4,3,3,Champions
+1393,Northstar Industries,Enterprise,7,66,434691.25,3,3,3,Champions
+1108,Juniper Trading,Enterprise,34,64,432281.26,1,3,3,At risk (were frequent)
+1355,Harbor Distribution,SMB,17,81,429389.14,2,3,3,At risk (were frequent)
+1197,Granite Retail,SMB,2,77,429278.86,4,3,3,Champions
+1079,Orbit Trading,Mid-Market,11,67,426900.14,2,3,3,At risk (were frequent)
+1195,Aurora Logistics,SMB,3,68,426115.31,4,3,3,Champions
+1149,Delta Retail,SMB,1,66,424648.79,4,3,3,Champions
+1250,Pinnacle Supply,Enterprise,13,78,423480.91,2,3,3,At risk (were frequent)
+1169,Monarch Trading,SMB,9,73,421724.94,2,3,3,At risk (were frequent)
+1135,Lumen Group,Mid-Market,9,74,419131.94,2,3,3,At risk (were frequent)
+1115,Titan Holdings,Mid-Market,2,71,417851.87,4,3,3,Champions
+1175,Fusion Supply,Enterprise,4,72,417282.27,3,3,3,Champions
+1014,Pinnacle Distribution,SMB,12,60,413879.77,2,3,3,At risk (were frequent)
+1119,Northstar Commerce,SMB,7,64,411643.21,3,3,3,Champions
+1356,Beacon Retail,Enterprise,3,65,411160.13,4,3,3,Champions
+1272,Vertex Commerce,SMB,3,68,410809.87,3,3,3,Champions
+1376,Monarch Supply,Enterprise,21,68,409580.95,2,3,3,At risk (were frequent)
+1372,Unity Group,Mid-Market,8,59,409323.25,3,3,3,Champions
+1229,Apex Industries,Mid-Market,11,66,403854.54,2,3,3,At risk (were frequent)
+1099,Polaris Distribution,Mid-Market,11,67,403406.51,2,3,3,At risk (were frequent)
+1341,Oakridge Supply,Mid-Market,6,58,400887.42,3,3,3,Champions
+1259,Northstar Logistics,SMB,9,63,400742.95,2,3,3,At risk (were frequent)
+1158,Catalyst Retail,SMB,24,63,399828.56,1,3,3,At risk (were frequent)
+1334,Cascade Logistics,SMB,2,57,396631.75,4,3,3,Champions
+1283,Quantum Holdings,Mid-Market,11,57,389813.83999999997,2,3,3,At risk (were frequent)
+1022,Meridian Retail,SMB,3,51,389424.82,3,2,3,Loyal / growing
+1134,Catalyst Commerce,Enterprise,7,63,387934.89,3,3,3,Champions
+1363,Crescent Trading,Mid-Market,17,54,385204.11,2,3,3,At risk (were frequent)
+1122,Delta Industries,Enterprise,8,63,383417.49,2,3,3,At risk (were frequent)
+1024,Vertex Logistics,Enterprise,6,59,382394.2,3,3,3,Champions
+1318,Monarch Retail,SMB,2,58,379836.07,4,3,3,Champions
+1313,Nova Distribution,Enterprise,8,56,379797.99,2,3,3,At risk (were frequent)
+1235,Horizon Group,Mid-Market,9,59,379073.63,2,3,3,At risk (were frequent)
+1231,Granite Industries,Enterprise,9,68,378132.57,2,3,3,At risk (were frequent)
+1136,Beacon Logistics,SMB,34,58,377952.3,1,3,3,At risk (were frequent)
+1367,Zenith Partners,Mid-Market,2,63,377312.11,4,3,3,Champions
+1349,Vanguard Group,Mid-Market,37,62,376092.93,1,3,3,At risk (were frequent)
+1137,Beacon Trading,SMB,31,59,372959.7,1,3,3,At risk (were frequent)
+1075,Polaris Partners,Enterprise,2,62,372864.08,4,3,3,Champions
+1370,Juniper Supply,Mid-Market,9,52,371272.56,2,2,3,Lapsing / low value
+1384,Ember Logistics,SMB,17,54,370197.19,2,3,3,At risk (were frequent)
+1234,Fusion Commerce,Mid-Market,2,53,369120.71,4,3,3,Champions
+1159,Titan Commerce,SMB,22,52,366760.45,1,2,3,Lapsing / low value
+1128,Aurora Industries,Mid-Market,6,44,366638.23,3,2,3,Loyal / growing
+1218,Harbor Retail,Mid-Market,33,70,359620.05,1,3,3,At risk (were frequent)
+1323,Oakridge Trading,Mid-Market,14,54,356269.82,2,3,3,At risk (were frequent)
+1389,Juniper Retail,SMB,29,57,354664.16,1,3,3,At risk (were frequent)
+1261,Bluestone Industries,SMB,5,58,354011.33,3,3,3,Champions
+1133,Kestrel Retail,Mid-Market,46,56,351118.27,1,3,3,At risk (were frequent)
+1170,Fusion Industries,SMB,6,67,350289.14,3,3,3,Champions
+1060,Cascade Retail,Mid-Market,24,48,348149.94,1,2,3,Lapsing / low value
+1300,Aurora Group,Mid-Market,11,57,347117.58,2,3,3,At risk (were frequent)
+1073,Apex Distribution,Mid-Market,29,46,343304.36,1,2,3,Lapsing / low value
+1262,Monarch Distribution,Enterprise,28,49,342595.77,1,2,3,Lapsing / low value
+1291,Monarch Group,Mid-Market,19,48,341074.17,2,2,3,Lapsing / low value
+1238,Nova Trading,Mid-Market,1,58,340477.73,4,3,3,Champions
+1228,Crescent Industries,Mid-Market,2,47,337856.52,4,2,3,Loyal / growing
+1399,Cascade Holdings,Mid-Market,20,60,337282.48,2,3,3,At risk (were frequent)
+1217,Atlas Retail,SMB,4,47,334872.95,3,2,3,Loyal / growing
+1087,Ironwood Logistics,SMB,4,47,333670.49,3,2,3,Loyal / growing
+1353,Keystone Holdings,Enterprise,34,60,330500.21,1,3,3,At risk (were frequent)
+1340,Catalyst Logistics,SMB,2,57,329667.93,4,3,3,Champions
+1088,Lumen Retail,SMB,12,59,329273.99,2,3,2,At risk (were frequent)
+1050,Evergreen Group,Enterprise,7,47,327114.45,3,2,2,Loyal / growing
+1021,Momentum Holdings,Mid-Market,22,63,323867.44,1,3,2,At risk (were frequent)
+1160,Unity Supply,SMB,4,52,321400.45,3,3,2,Loyal / growing
+1275,Ironwood Holdings,Enterprise,9,53,317929.32,2,3,2,At risk (were frequent)
+1304,Meridian Trading,SMB,13,56,317024.66000000003,2,3,2,At risk (were frequent)
+1382,Falcon Group,Mid-Market,29,57,314821.21,1,3,2,At risk (were frequent)
+1161,Sterling Industries,Enterprise,30,51,314352.11,1,2,2,Lapsing / low value
+1273,Vanguard Industries,Mid-Market,8,51,314010.79,2,2,2,Lapsing / low value
+1091,Apex Partners,Mid-Market,13,54,313278.03,2,3,2,At risk (were frequent)
+1337,Titan Partners,SMB,29,44,312995.86,1,2,2,Lapsing / low value
+1319,Oakridge Holdings,Mid-Market,6,44,312675.01,3,2,2,Loyal / growing
+1167,Polaris Logistics,Mid-Market,1,47,311983.44,4,2,2,Loyal / growing
+1048,Orbit Holdings,Mid-Market,16,45,307484.46,2,2,2,Lapsing / low value
+1265,Vanguard Partners,SMB,24,45,306728.22,1,2,2,Lapsing / low value
+1266,Orbit Retail,Mid-Market,6,43,306708.95,3,2,2,Loyal / growing
+1095,Titan Distribution,Mid-Market,3,54,305868.2,3,3,2,Loyal / growing
+1107,Vertex Industries,Mid-Market,32,56,305740.61,1,3,2,At risk (were frequent)
+1163,Atlas Supply,SMB,8,50,304492.57,2,2,2,Lapsing / low value
+1168,Horizon Industries,Mid-Market,3,54,302177.81,3,3,2,Loyal / growing
+1129,Sterling Trading,SMB,26,43,300273.73,1,2,2,Lapsing / low value
+1244,Oakridge Logistics,Mid-Market,3,44,300252.69,3,2,2,Loyal / growing
+1008,Catalyst Distribution,SMB,1,47,300010.23,4,2,2,Loyal / growing
+1320,Bluestone Logistics,Enterprise,9,47,297592.41,2,2,2,Lapsing / low value
+1062,Summit Holdings,Enterprise,7,54,297020.83,3,3,2,Loyal / growing
+1056,Atlas Holdings,Enterprise,17,48,291280.38,2,2,2,Lapsing / low value
+1351,Bluestone Supply,SMB,22,44,290150.5,1,2,2,Lapsing / low value
+1200,Monarch Partners,SMB,4,50,286804.49,3,2,2,Loyal / growing
+1327,Summit Industries,SMB,15,45,286429.41000000003,2,2,2,Lapsing / low value
+1240,Pinnacle Group,SMB,18,44,284217.84,2,2,2,Lapsing / low value
+1281,Redwood Logistics,Mid-Market,2,46,280613.37,4,2,2,Loyal / growing
+1104,Beacon Holdings,SMB,9,46,279996.96,2,2,2,Lapsing / low value
+1222,Kestrel Industries,SMB,48,46,277743.99,1,2,2,Lapsing / low value
+1063,Juniper Logistics,Mid-Market,5,44,276677.0,3,2,2,Loyal / growing
+1069,Granite Trading,Enterprise,3,45,276501.29,3,2,2,Loyal / growing
+1248,Titan Trading,SMB,5,39,274555.19,3,2,2,Loyal / growing
+1306,Meridian Industries,Mid-Market,1,43,272801.21,4,2,2,Loyal / growing
+1331,Delta Trading,SMB,29,44,270060.07,1,2,2,Lapsing / low value
+1054,Horizon Logistics,Enterprise,13,37,269047.39,2,2,2,Lapsing / low value
+1365,Pinnacle Retail,SMB,58,44,267419.0,1,2,2,Lapsing / low value
+1380,Unity Retail,Mid-Market,8,41,265115.49,2,2,2,Lapsing / low value
+1001,Meridian Group,Mid-Market,10,44,264946.69,2,2,2,Lapsing / low value
+1174,Crescent Distribution,Mid-Market,19,39,264928.43,2,2,2,Lapsing / low value
+1011,Atlas Industries,Enterprise,12,31,261157.15,2,1,2,Lapsing / low value
+1189,Kestrel Partners,SMB,4,36,260958.62,3,2,2,Loyal / growing
+1043,Catalyst Partners,SMB,15,34,260025.30000000002,2,2,2,Lapsing / low value
+1290,Unity Logistics,Enterprise,1,40,259945.82,4,2,2,Loyal / growing
+1098,Lumen Supply,Mid-Market,6,38,258979.13999999998,3,2,2,Loyal / growing
+1187,Atlas Commerce,SMB,7,34,258581.68,3,2,2,Loyal / growing
+1142,Monarch Holdings,Mid-Market,16,40,256256.38,2,2,2,Lapsing / low value
+1192,Falcon Partners,Mid-Market,29,41,254981.07,1,2,2,Lapsing / low value
+1227,Keystone Trading,Mid-Market,2,47,254739.73,4,2,2,Loyal / growing
+1198,Nova Holdings,Enterprise,6,45,251957.0,3,2,2,Loyal / growing
+1182,Horizon Holdings,Mid-Market,5,41,250054.75,3,2,2,Loyal / growing
+1237,Pioneer Logistics,Mid-Market,17,41,248703.65,2,2,2,Lapsing / low value
+1381,Ironwood Group,SMB,2,33,246830.46,4,2,2,Loyal / growing
+1280,Aurora Holdings,Mid-Market,63,36,246760.51,1,2,2,Lapsing / low value
+1164,Polaris Holdings,Mid-Market,12,29,246391.08000000002,2,1,2,Lapsing / low value
+1166,Lumen Industries,SMB,1,38,246091.82,4,2,2,Loyal / growing
+1211,Momentum Partners,Enterprise,6,40,245109.05,3,2,2,Loyal / growing
+1027,Nova Partners,Mid-Market,1,43,243621.34,4,2,2,Loyal / growing
+1051,Evergreen Distribution,Mid-Market,30,37,243464.61,1,2,2,Lapsing / low value
+1390,Vanguard Distribution,Mid-Market,4,40,242997.16,3,2,2,Loyal / growing
+1032,Atlas Group,Mid-Market,26,41,241917.81,1,2,2,Lapsing / low value
+1077,Evergreen Holdings,Mid-Market,28,35,236018.74,1,2,2,Lapsing / low value
+1006,Quantum Logistics,SMB,32,31,235223.11,1,1,2,Lapsing / low value
+1309,Unity Distribution,Mid-Market,17,38,234135.65,2,2,2,Lapsing / low value
+1194,Northstar Retail,Mid-Market,5,32,231580.8,3,2,2,Loyal / growing
+1035,Evergreen Partners,Mid-Market,1,37,228428.58,4,2,2,Loyal / growing
+1308,Kestrel Holdings,SMB,1,37,228409.45,4,2,2,Loyal / growing
+1185,Crescent Retail,Mid-Market,7,35,227825.83,3,2,2,Loyal / growing
+1220,Granite Supply,Mid-Market,5,37,227738.49,3,2,2,Loyal / growing
+1058,Pioneer Holdings,Enterprise,13,35,225331.41,2,2,2,Lapsing / low value
+1329,Ironwood Partners,SMB,51,33,223008.9,1,2,2,Lapsing / low value
+1042,Fusion Group,Mid-Market,9,36,220693.61000000002,2,2,2,Lapsing / low value
+1002,Cascade Industries,Enterprise,13,34,219654.07,2,2,2,Lapsing / low value
+1324,Summit Distribution,Mid-Market,17,30,217160.75,2,1,2,Lapsing / low value
+1392,Nova Group,SMB,11,32,215850.54,2,2,2,Lapsing / low value
+1301,Pioneer Supply,SMB,25,37,215834.23,1,2,2,Lapsing / low value
+1278,Ember Retail,Mid-Market,39,29,214669.99,1,1,2,Lapsing / low value
+1173,Fusion Partners,Mid-Market,3,35,214089.05,3,2,2,Loyal / growing
+1201,Granite Group,Enterprise,5,36,210364.51,3,2,2,Loyal / growing
+1269,Delta Holdings,Enterprise,25,27,210354.16,1,1,2,Lapsing / low value
+1373,Aurora Commerce,Mid-Market,15,29,209312.22,2,1,2,Lapsing / low value
+1076,Quantum Trading,Enterprise,40,29,207858.88,1,1,2,Lapsing / low value
+1294,Granite Distribution,Enterprise,11,31,207284.5,2,2,2,Lapsing / low value
+1110,Zenith Supply,SMB,70,33,206429.29,1,2,2,Lapsing / low value
+1207,Nova Logistics,Mid-Market,12,33,206118.53,2,2,2,Lapsing / low value
+1209,Lumen Trading,Enterprise,26,36,205823.76,1,2,2,Lapsing / low value
+1400,Vertex Group,Mid-Market,2,42,205744.02,4,2,2,Loyal / growing
+1096,Pioneer Group,SMB,7,25,201849.25,3,1,2,"Recent, low activity"
+1177,Harbor Supply,Mid-Market,27,36,200837.52,1,2,2,Lapsing / low value
+1285,Evergreen Industries,Mid-Market,4,33,200401.26,3,2,2,Loyal / growing
+1267,Orbit Distribution,SMB,24,28,199725.23,1,1,2,Lapsing / low value
+1362,Pioneer Distribution,Mid-Market,24,35,198509.57,1,2,2,Lapsing / low value
+1359,Sterling Supply,SMB,14,33,197920.41,2,2,2,Lapsing / low value
+1097,Aurora Retail,Mid-Market,26,28,197404.38999999998,1,1,2,Lapsing / low value
+1219,Juniper Group,SMB,17,34,196935.04,2,2,2,Lapsing / low value
+1325,Harbor Trading,SMB,21,26,196911.37,2,1,2,Lapsing / low value
+1286,Nova Industries,SMB,13,35,195031.67,2,2,2,Lapsing / low value
+1045,Evergreen Supply,Mid-Market,5,31,194697.78,3,2,1,Loyal / growing
+1132,Oakridge Industries,SMB,30,35,192946.93,1,2,1,Lapsing / low value
+1071,Sterling Distribution,SMB,68,42,191889.58,1,2,1,Lapsing / low value
+1321,Vanguard Trading,Enterprise,28,28,190743.22,1,1,1,Lapsing / low value
+1346,Apex Retail,SMB,10,29,190233.02,2,1,1,Lapsing / low value
+1147,Kestrel Commerce,SMB,12,29,190177.41,2,1,1,Lapsing / low value
+1397,Quantum Partners,SMB,33,33,188713.42,1,2,1,Lapsing / low value
+1336,Momentum Logistics,Mid-Market,37,31,187860.88999999998,1,2,1,Lapsing / low value
+1226,Ironwood Retail,Enterprise,2,28,186513.08000000002,4,1,1,"Recent, low activity"
+1223,Aurora Supply,SMB,43,35,186013.32,1,2,1,Lapsing / low value
+1188,Quantum Industries,Enterprise,21,30,185717.31,2,1,1,Lapsing / low value
+1374,Falcon Logistics,SMB,6,37,185624.99,3,2,1,Loyal / growing
+1338,Cascade Trading,SMB,9,26,184179.0,2,1,1,Lapsing / low value
+1090,Cascade Supply,Mid-Market,15,30,178896.88999999998,2,1,1,Lapsing / low value
+1066,Juniper Holdings,Enterprise,28,32,178146.29,1,2,1,Lapsing / low value
+1210,Atlas Distribution,Enterprise,12,27,177480.55,2,1,1,Lapsing / low value
+1206,Beacon Commerce,SMB,13,31,177049.9,2,2,1,Lapsing / low value
+1118,Atlas Logistics,SMB,10,25,175208.67,2,1,1,Lapsing / low value
+1225,Northstar Distribution,Enterprise,20,31,173610.76,2,2,1,Lapsing / low value
+1015,Meridian Commerce,SMB,10,30,172489.18,2,1,1,Lapsing / low value
+1277,Ironwood Trading,Enterprise,2,25,172008.63,4,1,1,"Recent, low activity"
+1316,Titan Supply,Mid-Market,41,25,170375.34,1,1,1,Lapsing / low value
+1243,Ironwood Industries,Mid-Market,22,24,169966.86,1,1,1,Lapsing / low value
+1379,Bluestone Partners,Mid-Market,58,31,168607.8,1,2,1,Lapsing / low value
+1258,Ironwood Supply,Enterprise,24,24,163551.8,1,1,1,Lapsing / low value
+1089,Vertex Retail,SMB,35,29,162309.49,1,1,1,Lapsing / low value
+1260,Juniper Distribution,Mid-Market,55,32,159199.91,1,2,1,Lapsing / low value
+1155,Vanguard Retail,Mid-Market,7,27,158812.25,3,1,1,"Recent, low activity"
+1202,Sterling Holdings,Enterprise,21,25,157785.41,2,1,1,Lapsing / low value
+1165,Sterling Partners,SMB,66,24,156681.85,1,1,1,Lapsing / low value
+1347,Summit Supply,Mid-Market,21,22,156540.9,2,1,1,Lapsing / low value
+1213,Momentum Trading,SMB,67,27,156368.2,1,1,1,Lapsing / low value
+1241,Redwood Holdings,Enterprise,8,27,156274.91,2,1,1,Lapsing / low value
+1123,Northstar Partners,SMB,21,24,155929.83,1,1,1,Lapsing / low value
+1368,Monarch Commerce,Enterprise,70,20,152904.68,1,1,1,Lapsing / low value
+1116,Evergreen Retail,Mid-Market,23,25,151536.68,1,1,1,Lapsing / low value
+1057,Keystone Partners,Enterprise,27,23,151303.94,1,1,1,Lapsing / low value
+1247,Lumen Commerce,Enterprise,13,23,149447.31,2,1,1,Lapsing / low value
+1037,Keystone Commerce,Mid-Market,13,26,147617.02,2,1,1,Lapsing / low value
+1171,Crescent Group,SMB,4,20,146703.72,3,1,1,"Recent, low activity"
+1193,Beacon Supply,Enterprise,1,23,146323.69,4,1,1,"Recent, low activity"
+1025,Pinnacle Trading,SMB,15,23,145956.31,2,1,1,Lapsing / low value
+1083,Nova Supply,Enterprise,44,20,145729.93,1,1,1,Lapsing / low value
+1386,Pinnacle Partners,SMB,1,27,145368.17,4,1,1,"Recent, low activity"
+1274,Orbit Logistics,SMB,38,21,144031.04,1,1,1,Lapsing / low value
+1038,Summit Retail,Mid-Market,5,25,144001.0,3,1,1,"Recent, low activity"
+1366,Pinnacle Holdings,Mid-Market,67,21,143952.57,1,1,1,Lapsing / low value
+1151,Juniper Partners,SMB,6,27,143336.88,3,1,1,"Recent, low activity"
+1041,Apex Holdings,SMB,85,25,141580.54,1,1,1,Lapsing / low value
+1293,Momentum Distribution,Enterprise,21,17,141070.34,1,1,1,Lapsing / low value
+1061,Titan Group,Enterprise,4,25,139355.21,3,1,1,"Recent, low activity"
+1102,Kestrel Supply,Mid-Market,9,21,137731.6,2,1,1,Lapsing / low value
+1016,Summit Commerce,Enterprise,1,20,137482.28,4,1,1,"Recent, low activity"
+1009,Keystone Distribution,SMB,21,23,135365.16,1,1,1,Lapsing / low value
+1361,Polaris Industries,SMB,3,20,134972.6,3,1,1,"Recent, low activity"
+1078,Titan Retail,SMB,36,29,134753.31,1,1,1,Lapsing / low value
+1215,Ember Distribution,Enterprise,26,23,130860.44,1,1,1,Lapsing / low value
+1394,Apex Logistics,Mid-Market,17,26,129189.15,2,1,1,Lapsing / low value
+1111,Harbor Logistics,SMB,9,24,129105.47,2,1,1,Lapsing / low value
+1146,Crescent Holdings,Mid-Market,37,20,127175.08,1,1,1,Lapsing / low value
+1317,Falcon Supply,SMB,203,19,126661.37,1,1,1,Lapsing / low value
+1254,Aurora Partners,SMB,36,24,125954.08,1,1,1,Lapsing / low value
+1350,Juniper Industries,Enterprise,2,20,122113.69,4,1,1,"Recent, low activity"
+1276,Unity Holdings,SMB,58,20,120432.2,1,1,1,Lapsing / low value
+1352,Momentum Industries,Mid-Market,15,16,117321.6,2,1,1,Lapsing / low value
+1375,Crescent Partners,Mid-Market,39,21,113831.43,1,1,1,Lapsing / low value
+1315,Delta Group,Enterprise,23,15,107876.28,1,1,1,Lapsing / low value
+1086,Keystone Retail,SMB,32,19,107320.96,1,1,1,Lapsing / low value
+1354,Redwood Supply,SMB,123,15,106135.54,1,1,1,Lapsing / low value
+1322,Juniper Commerce,Enterprise,13,15,105486.95,2,1,1,Lapsing / low value
+1072,Summit Logistics,SMB,4,16,99868.45,3,1,1,"Recent, low activity"
+1345,Aurora Distribution,SMB,7,16,97367.54000000001,3,1,1,"Recent, low activity"
+1052,Quantum Distribution,Mid-Market,2,19,96733.23,4,1,1,"Recent, low activity"
+1245,Unity Trading,Enterprise,5,15,95963.91,3,1,1,"Recent, low activity"
+1332,Keystone Supply,Mid-Market,180,12,95535.33,1,1,1,Lapsing / low value
+1010,Vertex Distribution,Enterprise,106,13,94572.65,1,1,1,Lapsing / low value
+1179,Northstar Holdings,Mid-Market,221,11,93978.25,1,1,1,Lapsing / low value
+1068,Catalyst Group,Mid-Market,15,15,92523.62,2,1,1,Lapsing / low value
+1214,Crescent Logistics,Enterprise,2,12,85931.34,4,1,1,"Recent, low activity"
+1084,Catalyst Supply,Enterprise,28,17,85371.01,1,1,1,Lapsing / low value
+1101,Zenith Industries,Enterprise,7,12,83612.98999999999,3,1,1,"Recent, low activity"
+1295,Redwood Commerce,SMB,22,15,81004.26,1,1,1,Lapsing / low value
+1302,Unity Partners,SMB,22,13,77513.98,1,1,1,Lapsing / low value
+1311,Lumen Distribution,Mid-Market,16,14,73040.45,2,1,1,Lapsing / low value
+1124,Redwood Trading,SMB,24,13,71652.95999999999,1,1,1,Lapsing / low value
+1121,Monarch Industries,Mid-Market,27,10,68363.09,1,1,1,Lapsing / low value
+1105,Oakridge Group,SMB,54,13,66336.87,1,1,1,Lapsing / low value
+1298,Kestrel Trading,Mid-Market,49,9,65540.29,1,1,1,Lapsing / low value
+1287,Crescent Commerce,Enterprise,120,10,64081.29,1,1,1,Lapsing / low value
+1232,Oakridge Commerce,Mid-Market,72,8,57321.909999999996,1,1,1,Lapsing / low value
+1018,Zenith Logistics,SMB,5,10,56224.14,3,1,1,"Recent, low activity"
+1252,Ember Trading,SMB,18,10,53616.84,2,1,1,Lapsing / low value
+1029,Vertex Supply,Enterprise,28,10,51286.45,1,1,1,Lapsing / low value
+1204,Falcon Trading,SMB,230,8,48320.55,1,1,1,Lapsing / low value
+1120,Titan Industries,Enterprise,55,13,46756.19,1,1,1,Lapsing / low value
+1263,Beacon Industries,Mid-Market,164,5,44085.48,1,1,1,Lapsing / low value
+1176,Evergreen Commerce,Enterprise,160,8,37010.23,1,1,1,Lapsing / low value
+1299,Redwood Group,SMB,24,10,34878.85,1,1,1,Lapsing / low value
+1270,Ember Commerce,Enterprise,120,6,34619.72,1,1,1,Lapsing / low value
+1364,Northstar Supply,Mid-Market,221,4,25057.800000000003,1,1,1,Lapsing / low value

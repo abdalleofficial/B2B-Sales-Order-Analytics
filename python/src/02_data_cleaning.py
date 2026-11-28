@@ -314,7 +314,12 @@ tables = {
     "calendar": calendar,
 }
 for name, df in tables.items():
-    df.to_csv(PROCESSED / f"{name}.csv", index=False, date_format="%Y-%m-%d")
+    df = df.copy()
+    # Write dates as YYYY-MM-DD, but keep the time of day on OrderDateTime
+    for col in df.select_dtypes(include="datetime").columns:
+        fmt = "%Y-%m-%d %H:%M:%S" if col == "OrderDateTime" else "%Y-%m-%d"
+        df[col] = df[col].dt.strftime(fmt)
+    df.to_csv(PROCESSED / f"{name}.csv", index=False)
     note("Save", f"data/processed/{name}.csv", f"{len(df):,} rows x {df.shape[1]} cols")
 
 # Cleaning log (Markdown) for the methodology chapter
