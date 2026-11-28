@@ -39,29 +39,34 @@ MEASURE '_Measures'[Last Order Date] =
     CALCULATE ( MAX ( orders[OrderDate] ), REMOVEFILTERS () )
 
 MEASURE '_Measures'[Net Revenue PY] =
-    VAR LastDate = [Last Order Date]
+    VAR MaxDate = [Last Order Date]
     RETURN
         CALCULATE (
             [Net Revenue],
             SAMEPERIODLASTYEAR (
-                FILTER ( VALUES ( 'calendar'[Date] ), 'calendar'[Date] <= LastDate )
+                FILTER ( VALUES ( 'calendar'[Date] ), 'calendar'[Date] <= MaxDate )
             )
         )
 MEASURE '_Measures'[Revenue YoY %] =
-    VAR PY = [Net Revenue PY]
-    RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( [Net Revenue] - PY, PY ) )
+    -- selected year, or the latest year with data when several years are in context
+    VAR SelYr = IF ( HASONEVALUE ( 'calendar'[Year] ), VALUES ( 'calendar'[Year] ), YEAR ( [Last Order Date] ) )
+    VAR Cur = CALCULATE ( [Net Revenue], 'calendar'[Year] = SelYr )
+    VAR PY = CALCULATE ( [Net Revenue PY], 'calendar'[Year] = SelYr )
+    RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( Cur - PY, PY ) )
 MEASURE '_Measures'[Orders PY] =
-    VAR LastDate = [Last Order Date]
+    VAR MaxDate = [Last Order Date]
     RETURN
         CALCULATE (
             [Orders],
             SAMEPERIODLASTYEAR (
-                FILTER ( VALUES ( 'calendar'[Date] ), 'calendar'[Date] <= LastDate )
+                FILTER ( VALUES ( 'calendar'[Date] ), 'calendar'[Date] <= MaxDate )
             )
         )
 MEASURE '_Measures'[Orders YoY %] =
-    VAR PY = [Orders PY]
-    RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( [Orders] - PY, PY ) )
+    VAR SelYr = IF ( HASONEVALUE ( 'calendar'[Year] ), VALUES ( 'calendar'[Year] ), YEAR ( [Last Order Date] ) )
+    VAR Cur = CALCULATE ( [Orders], 'calendar'[Year] = SelYr )
+    VAR PY = CALCULATE ( [Orders PY], 'calendar'[Year] = SelYr )
+    RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( Cur - PY, PY ) )
 MEASURE '_Measures'[Net Revenue YTD] = TOTALYTD ( [Net Revenue], 'calendar'[Date] )
 
 // Targets: sales_targets has one row per month and is matched to the
@@ -75,7 +80,8 @@ MEASURE '_Measures'[Target Revenue] =
 MEASURE '_Measures'[Revenue in Target Months] =
     CALCULATE (
         [Net Revenue],
-        KEEPFILTERS ( TREATAS ( VALUES ( sales_targets[MonthStart] ), 'calendar'[MonthStart] ) )
+        KEEPFILTERS ( TREATAS ( VALUES ( sales_targets[MonthStart] ), 'calendar'[MonthStart] ) ),
+        REMOVEFILTERS ( customers )  // targets are company-wide
     )
 MEASURE '_Measures'[Target Attainment %] =
     DIVIDE ( [Revenue in Target Months], [Target Revenue] )
@@ -101,22 +107,25 @@ MEASURE '_Measures'[New Customers] =
     RETURN
         COUNTROWS ( FILTER ( FirstOrders, [@First] >= PeriodStart && [@First] <= PeriodEnd ) )
 MEASURE '_Measures'[Customers (all)] = COUNTROWS ( customers )
+MEASURE '_Measures'[Customers] = CALCULATE ( COUNTROWS ( customers ), orders )  // customers with orders in the filtered period
 MEASURE '_Measures'[At-Risk Customers] =
-    CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "At risk (were frequent)" )
+    CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "At risk (were frequent)", orders )
 MEASURE '_Measures'[Champion Customers] =
-    CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "Champions" )
+    CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "Champions", orders )
 MEASURE '_Measures'[Customer Rank] =
     IF (
         HASONEVALUE ( customers[CustomerName] ),
-        RANKX ( ALLSELECTED ( customers[CustomerName] ), [Net Revenue], , DESC, DENSE )
+        RANKX ( ALLSELECTED ( customers ), [Net Revenue], , DESC, DENSE )
     )
+MEASURE '_Measures'[Top 10 Customer Revenue] = IF ( [Customer Rank] <= 10, [Net Revenue] )
 
 // ---------- 3. Products ----------------------------------------------
 MEASURE '_Measures'[Product Rank] =
     IF (
         HASONEVALUE ( products[ProductName] ),
-        RANKX ( ALLSELECTED ( products[ProductName] ), [Net Revenue], , DESC, DENSE )
+        RANKX ( ALLSELECTED ( products ), [Net Revenue], , DESC, DENSE )
     )
+MEASURE '_Measures'[Top 10 Product Revenue] = IF ( [Product Rank] <= 10, [Net Revenue] )
 MEASURE '_Measures'[Average Selling Price] = DIVIDE ( [Net Revenue], [Units Sold] )
 MEASURE '_Measures'[Off-Catalogue Lines %] =
     DIVIDE (
@@ -166,9 +175,9 @@ MEASURE '_Measures'[Units Sold (Inventory Products)] =
         KEEPFILTERS ( TREATAS ( VALUES ( inventory[ProductCode] ), products[ProductCode] ) )
     )
 MEASURE '_Measures'[Avg Monthly Units Sold] =
-    AVERAGEX ( VALUES ( 'calendar'[MonthStart] ), [Units Sold (Inventory Products)] )
+    AVERAGEX ( INTERSECT ( VALUES ( 'calendar'[MonthStart] ), ALL ( inventory[MonthStart] ) ), [Units Sold (Inventory Products)] )
 MEASURE '_Measures'[Inventory Cover (Months)] =
-    DIVIDE ( [Avg Inventory Units], [Avg Monthly Units Sold] )
+    DIVIDE ( SUMX ( VALUES ( inventory[ProductCode] ), [Avg Inventory Units] ), [Avg Monthly Units Sold] )
 
 // ---------- Check: compare with the expected values in the guide -----
 EVALUATE

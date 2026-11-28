@@ -1,0 +1,68 @@
+relationship 58637d0b-1bd2-4f16-994b-424faa736d94
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.OrderDateTime
+	toColumn: LocalDateTable_fecb3a2e-30df-40dd-8a8b-096cf92cb00e.Date
+
+relationship 768dca58-f076-406f-ade4-204212f0e8af
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.ShipDate
+	toColumn: LocalDateTable_c564b7e5-4f1d-4747-86ab-163c224ebb3a.Date
+
+relationship b7523188-db37-43a3-8233-63934c9a6b96
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.DeliveryDate
+	toColumn: LocalDateTable_b5594065-8c7f-4401-a1f3-1d1cbfca0a83.Date
+
+relationship 6a11aa4f-6aa7-4987-a68d-97e3523e23fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: invoices.InvoiceDate
+	toColumn: LocalDateTable_e8c880c2-f7f8-40cb-a65f-b61b98620832.Date
+
+relationship 117c734a-0e14-4be1-9c4e-df2f5591e91c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: invoices.LastPayDate
+	toColumn: LocalDateTable_551e368a-2d10-4aa4-9cdd-49e1be0d26c9.Date
+
+relationship e3a760d0-c40e-401d-b150-21345d345ed3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: payments.PayDate
+	toColumn: LocalDateTable_537117d1-2f3e-4093-a2ff-32f53b9574e6.Date
+
+relationship d4326697-1b05-4fc7-a168-7c27ed8d1419
+	joinOnDateBehavior: datePartOnly
+	fromColumn: sales_targets.MonthStart
+	toColumn: LocalDateTable_3a051796-8624-491a-a259-5ab13dfb53b3.Date
+
+relationship 3cd2e38b-0b8f-45ca-ba2d-bd71475113f4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: inventory.MonthStart
+	toColumn: LocalDateTable_4f88b26b-c7c4-43a5-ad94-2ec8b62be99a.Date
+
+relationship AutoDetected_a3b2da96-db8e-4dea-9ba2-dc5d814c8248
+	fromColumn: order_items.OrderID
+	toColumn: orders.OrderID
+
+relationship AutoDetected_e979ebb2-fb82-415f-8234-d681b4fe743d
+	fromColumn: invoices.OrderID
+	toColumn: orders.OrderID
+
+relationship AutoDetected_d6d6c4c2-20c8-4188-a94e-f9f666b39d4b
+	fromColumn: orders.CustomerID
+	toColumn: customers.CustomerID
+
+relationship AutoDetected_20ba07e2-2d96-4cd9-acf7-be7bb57bc585
+	fromColumn: order_items.ProductCode
+	toColumn: products.ProductCode
+
+relationship AutoDetected_daa3fb19-ae13-4e55-b7b7-10d92c663887
+	fromColumn: inventory.ProductCode
+	toColumn: products.ProductCode
+
+relationship AutoDetected_258543e4-193f-4403-9866-414a1fb7f210
+	fromColumn: payments.InvoiceID
+	toColumn: invoices.InvoiceID
+
+relationship 4821ed06-4ae6-af71-5db7-df33c316731f
+	fromColumn: orders.OrderDate
+	toColumn: calendar.Date
+

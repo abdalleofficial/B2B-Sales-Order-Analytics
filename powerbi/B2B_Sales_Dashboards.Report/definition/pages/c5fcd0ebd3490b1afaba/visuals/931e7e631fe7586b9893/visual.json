@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "931e7e631fe7586b9893",
+  "position": {
+    "x": 1380,
+    "y": 16,
+    "z": 4000,
+    "height": 76,
+    "width": 250,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": { "Column": { "Expression": { "SourceRef": { "Entity": "customers" } }, "Property": "RegionName" } },
+              "queryRef": "customers.RegionName",
+              "nativeQueryRef": "RegionName",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [ { "properties": { "mode": { "expr": { "Literal": { "Value": "'Dropdown'" } } } } } ],
+      "header": [ { "properties": { "show": { "expr": { "Literal": { "Value": "false" } } } } } ],
+      "selection": [ { "properties": { "selectAllCheckboxEnabled": { "expr": { "Literal": { "Value": "true" } } }, "singleSelect": { "expr": { "Literal": { "Value": "false" } } }, "strictSingleSelect": { "expr": { "Literal": { "Value": "false" } } } } } ],
+      "items": [ { "properties": { "fontSize": { "expr": { "Literal": { "Value": "11D" } } } } } ]
+    },
+    "visualContainerObjects": {
+      "title": [ { "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "text": { "expr": { "Literal": { "Value": "'Region'" } } }, "fontSize": { "expr": { "Literal": { "Value": "10D" } } }, "bold": { "expr": { "Literal": { "Value": "true" } } } } } ],
+      "padding": [ { "properties": { "top": { "expr": { "Literal": { "Value": "6D" } } }, "bottom": { "expr": { "Literal": { "Value": "6D" } } }, "left": { "expr": { "Literal": { "Value": "10D" } } }, "right": { "expr": { "Literal": { "Value": "10D" } } } } } ]
+    },
+    "syncGroup": {
+      "groupName": "Region",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

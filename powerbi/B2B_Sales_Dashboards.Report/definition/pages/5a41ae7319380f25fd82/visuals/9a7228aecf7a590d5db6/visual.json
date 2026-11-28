@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9a7228aecf7a590d5db6",
+  "position": {
+    "x": 1536,
+    "y": 104,
+    "z": 10000,
+    "height": 120,
+    "width": 362,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Retired SKU Revenue"
+                }
+              },
+              "queryRef": "_Measures.Retired SKU Revenue",
+              "nativeQueryRef": "Retired SKU Revenue"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,27 @@
+table ProjectFolder
+	isHidden
+	lineageTag: a674f18f-ba8f-434a-b03c-bc7c47a53a5f
+
+	column ProjectFolder
+		dataType: string
+		isHidden
+		lineageTag: 98272871-2b65-4fd7-86b8-c9286b1304e0
+		summarizeBy: none
+		sourceColumn: ProjectFolder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProjectFolder = m
+		mode: import
+		source =
+				let
+				    Source = "C:\Users\Abdillahi MAhdi\OneDrive\Desktop\B2B-Sales-Order-Analytics" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+				in
+				    Source
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,114 @@
+table invoices
+	lineageTag: ff78ef42-1ce5-4727-962c-64c62d8e3170
+
+	column InvoiceID
+		dataType: string
+		lineageTag: cbf08c8b-3f73-4513-aee0-34bb15b11600
+		summarizeBy: none
+		sourceColumn: InvoiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: string
+		lineageTag: 134fd941-1efa-45f4-8b45-2cb7497f8493
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 40b4e613-2765-463c-b403-5fa2cfe760c2
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		variation Variation
+			isDefault
+			relationship: 6a11aa4f-6aa7-4987-a68d-97e3523e23fc
+			defaultHierarchy: LocalDateTable_e8c880c2-f7f8-40cb-a65f-b61b98620832.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column InvoiceAmount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e8b213ac-576e-468a-bdbb-8499d7543ba4
+		summarizeBy: sum
+		sourceColumn: InvoiceAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column AmountPaid
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 2d95b8b7-b778-4697-a85b-b25dbc62539c
+		summarizeBy: sum
+		sourceColumn: AmountPaid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Outstanding
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 70c8cb9a-3108-49a5-a784-fb5b05e12f38
+		summarizeBy: sum
+		sourceColumn: Outstanding
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column PaymentStatus
+		dataType: string
+		lineageTag: b1ab758b-9811-4027-ac0b-b22cc0a34808
+		summarizeBy: none
+		sourceColumn: PaymentStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastPayDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 36f60c9e-c3d3-4b60-8fa1-5673b76eb0af
+		summarizeBy: none
+		sourceColumn: LastPayDate
+
+		variation Variation
+			isDefault
+			relationship: 117c734a-0e14-4be1-9c4e-df2f5591e91c
+			defaultHierarchy: LocalDateTable_551e368a-2d10-4aa4-9cdd-49e1be0d26c9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DaysToPay
+		dataType: int64
+		formatString: 0
+		lineageTag: 3983d8f8-bd62-41d6-b0dd-f8ff18f623d0
+		summarizeBy: sum
+		sourceColumn: DaysToPay
+
+		annotation SummarizationSetBy = Automatic
+
+	partition invoices = m
+		mode: import
+		source =
+				let
+				    Source   = Csv.Document(File.Contents(ProjectFolder & "\data\processed\invoices.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers  = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks   = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed    = Table.TransformColumnTypes(Blanks, {{"InvoiceID", type text}, {"OrderID", type text}, {"InvoiceDate", type date}, {"InvoiceAmount", Currency.Type}, {"AmountPaid", Currency.Type}, {"Outstanding", Currency.Type}, {"PaymentStatus", type text}, {"LastPayDate", type date}, {"DaysToPay", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

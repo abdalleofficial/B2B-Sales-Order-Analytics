@@ -1,0 +1,150 @@
+table customers
+	lineageTag: 403874a4-9987-437a-a7fa-3476b14d3f4a
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: ae4f98fe-388e-4c78-bd1e-c567b267d350
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: dad2aa60-316e-4f74-a91b-1e583ad595fc
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: dc6bfea2-7e53-4d1e-b58f-28019affeccb
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountManager
+		dataType: string
+		lineageTag: 5860792c-9482-4dee-aaf8-fdd2e7e0c00a
+		summarizeBy: none
+		sourceColumn: AccountManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTerms
+		dataType: string
+		lineageTag: 7114129c-372c-4a39-ab08-bd1eb7dfe069
+		summarizeBy: none
+		sourceColumn: PaymentTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column Street
+		dataType: string
+		lineageTag: 0ed32f43-c597-48fd-a41e-a7a64acc8dfa
+		summarizeBy: none
+		sourceColumn: Street
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: f2484bd4-78dc-4eb3-8bd1-c51a18e6b1d2
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionName
+		dataType: string
+		lineageTag: 0a115905-5823-4d87-a37f-393f89cd69b6
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RFM Recency Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c57affa-dc19-4500-86c2-b6e7335024c8
+		summarizeBy: none
+		sourceColumn: RFM Recency Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RFM Orders'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b8a0d78-a14a-45d1-a07a-a37c20a8c72f
+		summarizeBy: none
+		sourceColumn: RFM Orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RFM Revenue'
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 8dcffd68-e54a-4d1b-bc19-c6c330e6a974
+		summarizeBy: none
+		sourceColumn: RFM Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'R Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 066ae3d0-1e91-4fd8-9511-e0966fde0116
+		summarizeBy: none
+		sourceColumn: R Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'F Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 16deb007-8bb6-44e7-810a-b2db052bac98
+		summarizeBy: none
+		sourceColumn: F Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'M Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: f8ff1a3a-5c82-416f-894a-6cc449bf778a
+		summarizeBy: none
+		sourceColumn: M Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column RFMGroup
+		dataType: string
+		lineageTag: 1d132615-0cc1-40b1-a081-1d1f5d8fddfc
+		summarizeBy: none
+		sourceColumn: RFMGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customers = m
+		mode: import
+		source =
+				let
+				    Source   = Csv.Document(File.Contents(ProjectFolder & "\data\processed\customers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers  = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks   = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed    = Table.TransformColumnTypes(Blanks, {{"CustomerID", Int64.Type}, {"CustomerName", type text}, {"Segment", type text}, {"AccountManager", type text}, {"PaymentTerms", type text}, {"Street", type text}, {"City", type text}, {"RegionName", type text}}, "en-US"),
+				    RfmSource = Csv.Document(File.Contents(ProjectFolder & "\data\reports\eda\rfm_customers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    RfmHeaders = Table.PromoteHeaders(RfmSource, [PromoteAllScalars = true]),
+				    RfmTyped = Table.TransformColumnTypes(RfmHeaders, {{"CustomerID", Int64.Type}, {"Recency", Int64.Type}, {"Frequency", Int64.Type}, {"Monetary", Currency.Type}, {"R", Int64.Type}, {"F", Int64.Type}, {"M", Int64.Type}, {"RFMGroup", type text}}, "en-US"),
+				    Joined   = Table.NestedJoin(Typed, {"CustomerID"}, RfmTyped, {"CustomerID"}, "RFM", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "RFM", {"Recency", "Frequency", "Monetary", "R", "F", "M", "RFMGroup"}, {"RFM Recency Days", "RFM Orders", "RFM Revenue", "R Score", "F Score", "M Score", "RFMGroup"})
+				in
+				    Expanded
+
+	annotation PBI_ResultType = Table
+

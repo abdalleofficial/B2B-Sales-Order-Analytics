@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "B2B_Sales_Dashboards"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "32e9c9fe-9d9b-4875-b8ca-2092da5686fa"
+  }
+}

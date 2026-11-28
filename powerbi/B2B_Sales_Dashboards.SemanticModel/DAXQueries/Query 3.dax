@@ -1,0 +1,6 @@
+DEFINE
+MEASURE '_Measures'[Customer Rank] = IF ( HASONEVALUE ( customers[CustomerName] ), RANKX ( ALLSELECTED ( customers ), [Net Revenue], , DESC, DENSE ) )
+MEASURE '_Measures'[Product Rank] = IF ( HASONEVALUE ( products[ProductName] ), RANKX ( ALLSELECTED ( products ), [Net Revenue], , DESC, DENSE ) )
+
+EVALUATE
+TOPN ( 5, ADDCOLUMNS ( SUMMARIZECOLUMNS ( customers[CustomerName], customers[Segment], customers[RFMGroup], "Rev", [Net Revenue] ), "Rank", [Customer Rank] ), [Rev], DESC )

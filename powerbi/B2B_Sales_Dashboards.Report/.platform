@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "B2B_Sales_Dashboards"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "82ef68b3-507e-4f78-9a36-3c42be96853f"
+  }
+}

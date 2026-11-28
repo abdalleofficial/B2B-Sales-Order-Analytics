@@ -1,0 +1,279 @@
+table orders
+	lineageTag: 3e7e23ce-cd13-4772-a83b-6000de856289
+
+	column OrderID
+		dataType: string
+		lineageTag: 6baec124-c183-4eff-b767-e632bd83b8a2
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: dfcf8ec2-9054-4ddf-94bb-061b6840269e
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4c0d6127-1f07-4542-b186-c5f3336ceabb
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OrderDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 690f9491-e5ee-49a6-8fbd-a99fdc4cdbe2
+		summarizeBy: none
+		sourceColumn: OrderDateTime
+
+		variation Variation
+			isDefault
+			relationship: 58637d0b-1bd2-4f16-994b-424faa736d94
+			defaultHierarchy: LocalDateTable_fecb3a2e-30df-40dd-8a8b-096cf92cb00e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCity
+		dataType: string
+		lineageTag: 0b5f287d-887c-42b7-a5a0-089acc46278a
+		summarizeBy: none
+		sourceColumn: CustomerCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionName
+		dataType: string
+		lineageTag: 4e17d98c-a448-4761-9e4a-8a44f3b5c087
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipToCity
+		dataType: string
+		lineageTag: dc4f5b99-6d54-49fd-bb9e-338c771696e4
+		summarizeBy: none
+		sourceColumn: ShipToCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillToCity
+		dataType: string
+		lineageTag: ca6e2b6f-e295-40c1-b1db-8277467aee32
+		summarizeBy: none
+		sourceColumn: BillToCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: 3ce6cb0e-f472-4d8e-b365-1236c6e542a2
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 1a41c382-ad2f-4707-a666-26ff7f269271
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: ef947f67-163b-4e07-b7f7-452d13a2061a
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 21461b3b-22d5-4f58-98b5-8db2a9576ef1
+		summarizeBy: sum
+		sourceColumn: LineCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Units
+		dataType: int64
+		formatString: 0
+		lineageTag: ef89775c-e4d6-4a34-8118-8d6947efefc3
+		summarizeBy: sum
+		sourceColumn: Units
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossAmount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b9a89dc8-ef90-4d33-974e-6d5b3911554d
+		summarizeBy: sum
+		sourceColumn: GrossAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column DiscountAmount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 93dbec5a-342f-46aa-9319-d58990ec011a
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column NetRevenue
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a5ed8f51-e1f0-4c92-9533-1dc4d8173c53
+		summarizeBy: sum
+		sourceColumn: NetRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column CostAmount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 2f7cbe79-1471-4191-afc5-7544cde71715
+		summarizeBy: sum
+		sourceColumn: CostAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column GrossProfit
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b034fc17-4b1e-424a-b93b-13092eec725a
+		summarizeBy: sum
+		sourceColumn: GrossProfit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column ShipmentID
+		dataType: string
+		lineageTag: 4c87de07-a186-425a-843e-b026d14d5080
+		summarizeBy: none
+		sourceColumn: ShipmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipMode
+		dataType: string
+		lineageTag: 1b6dbb24-4962-4dce-bf1e-eb4c5e97ae41
+		summarizeBy: none
+		sourceColumn: ShipMode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4491b3fb-dbad-472a-a040-30287e009e80
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		variation Variation
+			isDefault
+			relationship: 768dca58-f076-406f-ade4-204212f0e8af
+			defaultHierarchy: LocalDateTable_c564b7e5-4f1d-4747-86ab-163c224ebb3a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DeliveryDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c6d86a35-36e4-422c-80ef-8431f373cf7a
+		summarizeBy: none
+		sourceColumn: DeliveryDate
+
+		variation Variation
+			isDefault
+			relationship: b7523188-db37-43a3-8233-63934c9a6b96
+			defaultHierarchy: LocalDateTable_b5594065-8c7f-4401-a1f3-1d1cbfca0a83.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DaysToShip
+		dataType: int64
+		formatString: 0
+		lineageTag: 1de67f8c-8fc0-47a2-a493-efa2468e6f52
+		summarizeBy: sum
+		sourceColumn: DaysToShip
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d4aeb61-e75b-4cb4-b5a1-4606253c47bd
+		summarizeBy: sum
+		sourceColumn: DeliveryDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderToDeliveryDays
+		dataType: int64
+		formatString: 0
+		lineageTag: b8c4ed54-2447-43ea-9ef6-8f3eec97c07d
+		summarizeBy: sum
+		sourceColumn: OrderToDeliveryDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOriginalData
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dfcbb627-ad25-4942-a6a0-663448630b43
+		summarizeBy: none
+		sourceColumn: IsOriginalData
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderHour = HOUR ( orders[OrderDateTime] )
+		dataType: int64
+		formatString: 0
+		lineageTag: 81653614-6205-4b52-b23c-549ec6e3d7d8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition orders = m
+		mode: import
+		source =
+				let
+				    Source   = Csv.Document(File.Contents(ProjectFolder & "\data\processed\orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers  = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks   = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed    = Table.TransformColumnTypes(Blanks, {{"OrderID", type text}, {"CustomerID", Int64.Type}, {"OrderDate", type date}, {"OrderDateTime", type datetime}, {"CustomerCity", type text}, {"RegionName", type text}, {"ShipToCity", type text}, {"BillToCity", type text}, {"Channel", type text}, {"Status", type text}, {"Priority", type text}, {"LineCount", Int64.Type}, {"Units", Int64.Type}, {"GrossAmount", Currency.Type}, {"DiscountAmount", Currency.Type}, {"NetRevenue", Currency.Type}, {"CostAmount", Currency.Type}, {"GrossProfit", Currency.Type}, {"ShipmentID", type text}, {"ShipMode", type text}, {"ShipDate", type date}, {"DeliveryDate", type date}, {"DaysToShip", Int64.Type}, {"DeliveryDays", Int64.Type}, {"OrderToDeliveryDays", Int64.Type}, {"IsOriginalData", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

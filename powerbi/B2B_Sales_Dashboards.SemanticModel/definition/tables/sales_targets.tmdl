@@ -1,0 +1,51 @@
+table sales_targets
+	lineageTag: 78a4a4e8-ede6-4ddd-b818-009d69246bb2
+
+	column MonthStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5f9b81c1-8d6c-4f10-8403-8dfc309078f8
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		variation Variation
+			isDefault
+			relationship: d4326697-1b05-4fc7-a168-7c27ed8d1419
+			defaultHierarchy: LocalDateTable_3a051796-8624-491a-a259-5ab13dfb53b3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: string
+		lineageTag: 483f3fd1-848f-458e-bc7c-b057775f5fc8
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetRevenue
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e29dbd94-1ace-4a29-84fe-cc8b95ee268b
+		summarizeBy: sum
+		sourceColumn: TargetRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition sales_targets = m
+		mode: import
+		source =
+				let
+				    Source   = Csv.Document(File.Contents(ProjectFolder & "\data\processed\sales_targets.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers  = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks   = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed    = Table.TransformColumnTypes(Blanks, {{"MonthStart", type date}, {"Month", type text}, {"TargetRevenue", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

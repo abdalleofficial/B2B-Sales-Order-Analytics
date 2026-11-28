@@ -1,0 +1,326 @@
+table _Measures
+	lineageTag: ffbe4339-fc72-400b-a921-2b1fcd082429
+
+	measure 'Net Revenue' = SUM ( order_items[NetAmount] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: ab0768ff-63a7-4f06-85f7-f0ddc90b3881
+
+	measure 'Gross Sales' = SUM ( order_items[GrossAmount] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 3fc5356d-e029-4371-86a3-53cda8842cc8
+
+	measure 'Discount Amount' = SUM ( order_items[DiscountAmount] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: a138c695-c58e-4a1d-97e0-c5a8173235c9
+
+	measure 'Discount Rate %' = DIVIDE ( [Discount Amount], [Gross Sales] )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: f3953ac3-9c59-4514-af1a-2540d4890174
+
+	measure 'Total Cost' = SUM ( order_items[CostAmount] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: c9ab51ae-8fe4-441e-9ff1-37f074aacb97
+
+	measure 'Gross Profit' = SUM ( order_items[GrossProfit] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 05eeb0d3-c760-4769-9bdf-da31bdc8a1aa
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Net Revenue] )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 99038b7b-59b6-419e-bc3c-15fcc7edaf20
+
+	measure Orders = DISTINCTCOUNT ( order_items[OrderID] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 7f357976-55d4-4573-bd11-0d73e0c38682
+
+	measure 'Units Sold' = SUM ( order_items[Quantity] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: de13fb77-d8ac-42f0-a4bd-fcd0672973f7
+
+	measure 'Order Lines' = COUNTROWS ( order_items )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 45b90b76-fd53-49b0-b855-9954dba949f3
+
+	measure 'Average Order Value' = DIVIDE ( [Net Revenue], [Orders] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: b66c7258-f532-423d-a4c7-ba95321a5440
+
+	measure 'Lines per Order' = DIVIDE ( [Order Lines], [Orders] )
+		formatString: #,0.0
+		displayFolder: 1 Sales
+		lineageTag: c77bbc22-c2b1-4a6d-9da8-ef0e107660d8
+
+	measure 'Active Customers' = CALCULATE ( DISTINCTCOUNT ( orders[CustomerID] ), order_items )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 26899612-47c8-4344-98ed-cfc51490b5ec
+
+	measure 'Last Order Date' = CALCULATE ( MAX ( orders[OrderDate] ), REMOVEFILTERS () )
+		formatString: yyyy-mm-dd
+		displayFolder: 1 Sales
+		lineageTag: 99c2eb27-770e-4d99-9d1d-922e0af5ecdf
+
+	measure 'Net Revenue PY' = VAR MaxDate = [Last Order Date] RETURN CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'calendar'[Date] ), 'calendar'[Date] <= MaxDate ) ) )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: e5c998b9-cabc-4756-8ceb-36dd7235828b
+
+	measure 'Revenue YoY %' = VAR SelYr = IF ( HASONEVALUE ( 'calendar'[Year] ), VALUES ( 'calendar'[Year] ), YEAR ( [Last Order Date] ) ) VAR Cur = CALCULATE ( [Net Revenue], 'calendar'[Year] = SelYr ) VAR PY = CALCULATE ( [Net Revenue PY], 'calendar'[Year] = SelYr ) RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( Cur - PY, PY ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: f87ceacd-1f05-4448-9634-bdc626c95a28
+
+	measure 'Orders PY' = VAR MaxDate = [Last Order Date] RETURN CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'calendar'[Date] ), 'calendar'[Date] <= MaxDate ) ) )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: e3361a39-42e0-41d3-b83f-39ed552a714b
+
+	measure 'Orders YoY %' = VAR SelYr = IF ( HASONEVALUE ( 'calendar'[Year] ), VALUES ( 'calendar'[Year] ), YEAR ( [Last Order Date] ) ) VAR Cur = CALCULATE ( [Orders], 'calendar'[Year] = SelYr ) VAR PY = CALCULATE ( [Orders PY], 'calendar'[Year] = SelYr ) RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( Cur - PY, PY ) )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 03ec7755-1e48-46d5-8fd1-6e393dcd5b26
+
+	measure 'Net Revenue YTD' = TOTALYTD ( [Net Revenue], 'calendar'[Date] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 77dd79af-4371-4393-93c5-8ec4e15369e4
+
+	measure 'Target Revenue' = CALCULATE ( SUM ( sales_targets[TargetRevenue] ), TREATAS ( VALUES ( 'calendar'[MonthStart] ), sales_targets[MonthStart] ) )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 1b1a53a2-ad92-497f-a106-1cba8d80ab45
+
+	measure 'Revenue in Target Months' = CALCULATE ( [Net Revenue], KEEPFILTERS ( TREATAS ( VALUES ( sales_targets[MonthStart] ), 'calendar'[MonthStart] ) ), REMOVEFILTERS ( customers ) )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 20236eae-1a8d-48d4-ae7c-2f57f825b0b3
+
+	measure 'Target Attainment %' = DIVIDE ( [Revenue in Target Months], [Target Revenue] )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: dd30fe69-215c-4219-9e78-d86989bedfb0
+
+	measure 'Variance to Target' = IF ( NOT ISBLANK ( [Target Revenue] ), [Revenue in Target Months] - [Target Revenue] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 202c61e2-ad52-473b-a355-fcb79da7cf81
+
+	measure 'Revenue per Customer' = DIVIDE ( [Net Revenue], [Active Customers] )
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: e6624099-7379-4d89-88e2-623de32cbe2b
+
+	measure 'Orders per Customer' = DIVIDE ( [Orders], [Active Customers] )
+		formatString: #,0.0
+		displayFolder: 2 Customers
+		lineageTag: 1547c62d-57a5-4211-963a-7208fea889fd
+
+	measure 'Revenue Share %' = DIVIDE ( [Net Revenue], CALCULATE ( [Net Revenue], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: 2 Customers
+		lineageTag: 515ff714-cdb1-4ba3-a8cf-5550a18fd99d
+
+	measure 'New Customers' = VAR PeriodStart = MIN ( 'calendar'[Date] ) VAR PeriodEnd = MAX ( 'calendar'[Date] ) VAR FirstOrders = ADDCOLUMNS ( VALUES ( orders[CustomerID] ), "@First", CALCULATE ( MIN ( orders[OrderDate] ), REMOVEFILTERS ( 'calendar' ) ) ) RETURN COUNTROWS ( FILTER ( FirstOrders, [@First] >= PeriodStart && [@First] <= PeriodEnd ) )
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: 298d6cd3-02a3-4de3-9a92-3a8622354a85
+
+	measure 'Customers (all)' = COUNTROWS ( customers )
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: 9c9179d2-a22b-4a9e-b29e-9e45e190581d
+
+	measure Customers = CALCULATE ( COUNTROWS ( customers ), orders )
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: 3f6a1c2e-7b4d-4e8a-9c51-2d7e8b0f4a61
+
+	measure 'At-Risk Customers' = CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "At risk (were frequent)", orders )
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: 9372901e-c6a1-4a56-b80a-b3fb63496a47
+
+	measure 'Champion Customers' = CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "Champions", orders )
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: 32697fa9-ec58-45a2-bfa6-b6e649fb8b99
+
+	measure 'Customer Rank' = IF ( HASONEVALUE ( customers[CustomerName] ), RANKX ( ALLSELECTED ( customers ), [Net Revenue], , DESC, DENSE ) )
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: 5b6dc520-a00a-4501-b1a6-5596047d3e99
+
+	measure 'Product Rank' = IF ( HASONEVALUE ( products[ProductName] ), RANKX ( ALLSELECTED ( products ), [Net Revenue], , DESC, DENSE ) )
+		formatString: #,0
+		displayFolder: 3 Products
+		lineageTag: e84741b7-10c6-4e8a-9a5b-10f7050ab554
+
+	measure 'Average Selling Price' = DIVIDE ( [Net Revenue], [Units Sold] )
+		formatString: #,0
+		displayFolder: 3 Products
+		lineageTag: 8e55a26d-79e3-4ce8-ae97-443ad4cd857b
+
+	measure 'Off-Catalogue Lines %' = DIVIDE ( CALCULATE ( [Order Lines], order_items[IsOffCatalogPrice] = TRUE () ), [Order Lines] )
+		formatString: 0.0%
+		displayFolder: 3 Products
+		lineageTag: 64baab47-17f1-48bf-ba7a-813edec37deb
+
+	measure 'Retired SKU Revenue' = CALCULATE ( [Net Revenue], order_items[IsRetiredSKU] = TRUE () )
+		formatString: #,0
+		displayFolder: 3 Products
+		lineageTag: 859c5b2e-87a6-4bd7-8240-c567deed7682
+
+	measure 'Discounted Lines %' = DIVIDE ( CALCULATE ( [Order Lines], order_items[DiscountPct] > 0 ), [Order Lines] )
+		formatString: 0.0%
+		displayFolder: 3 Products
+		lineageTag: 8305aeb2-9731-4c49-be65-90d423563a88
+
+	measure 'Total Orders' = COUNTROWS ( orders )
+		formatString: #,0
+		displayFolder: 4 Orders
+		lineageTag: f79dedb3-efbf-4c65-88d2-20922f24554c
+
+	measure 'Delivered Orders' = CALCULATE ( COUNTROWS ( orders ), orders[Status] = "Delivered" )
+		formatString: #,0
+		displayFolder: 4 Orders
+		lineageTag: 2e6fc77a-cdb8-45c8-9463-db9a538954d9
+
+	measure 'In-Transit Orders' = CALCULATE ( COUNTROWS ( orders ), orders[Status] = "Shipped" )
+		formatString: #,0
+		displayFolder: 4 Orders
+		lineageTag: 49f6cead-2c6b-4c02-9935-949351e1adba
+
+	measure 'Processing Orders' = CALCULATE ( COUNTROWS ( orders ), orders[Status] = "Processing" )
+		formatString: #,0
+		displayFolder: 4 Orders
+		lineageTag: dac871a4-3154-4a66-8535-96cf1da41570
+
+	measure 'Open Orders' = [In-Transit Orders] + [Processing Orders]
+		formatString: #,0
+		displayFolder: 4 Orders
+		lineageTag: dbc3ec4e-06bb-4add-bcae-18aeb2154b33
+
+	measure 'Delivered %' = DIVIDE ( [Delivered Orders], [Total Orders] )
+		formatString: 0.0%
+		displayFolder: 4 Orders
+		lineageTag: 7f94b14e-700b-42c8-b514-0968ab931130
+
+	measure 'Avg Days to Ship' = AVERAGE ( orders[DaysToShip] )
+		formatString: #,0.0
+		displayFolder: 4 Orders
+		lineageTag: cddaca2e-4b94-4fbe-80f9-efe6b9baadba
+
+	measure 'Avg Transit Days' = AVERAGE ( orders[DeliveryDays] )
+		formatString: #,0.0
+		displayFolder: 4 Orders
+		lineageTag: 6cfe36c5-b89f-4588-9fdf-4c5f93b52985
+
+	measure 'Avg Order-to-Delivery Days' = AVERAGE ( orders[OrderToDeliveryDays] )
+		formatString: #,0.0
+		displayFolder: 4 Orders
+		lineageTag: 069bb87a-5215-4056-a411-fae484f83891
+
+	measure 'Invoiced Amount' = SUM ( invoices[InvoiceAmount] )
+		formatString: #,0
+		displayFolder: 5 Collections
+		lineageTag: e4df168e-ce34-4ad2-a4b1-66c76acd418e
+
+	measure 'Collected Amount' = SUM ( invoices[AmountPaid] )
+		formatString: #,0
+		displayFolder: 5 Collections
+		lineageTag: 9ca15fda-9664-42ce-9638-6f3b61386f60
+
+	measure 'Outstanding Amount' = SUM ( invoices[Outstanding] )
+		formatString: #,0
+		displayFolder: 5 Collections
+		lineageTag: 6c3f5e6b-87aa-40bd-a3af-209302b38fb0
+
+	measure 'Collection Rate %' = DIVIDE ( [Collected Amount], [Invoiced Amount] )
+		formatString: 0.0%
+		displayFolder: 5 Collections
+		lineageTag: 432137fd-0015-49c5-a06e-f4371f2a9700
+
+	measure Invoices = COUNTROWS ( invoices )
+		formatString: #,0
+		displayFolder: 5 Collections
+		lineageTag: 358cea24-ead4-4d3f-b2c9-9705b992ed90
+
+	measure 'Unpaid Invoices' = CALCULATE ( COUNTROWS ( invoices ), invoices[PaymentStatus] = "Unpaid" )
+		formatString: #,0
+		displayFolder: 5 Collections
+		lineageTag: 4b33836d-f503-4976-8af8-4a62223d01f8
+
+	measure 'Unpaid Invoices %' = DIVIDE ( [Unpaid Invoices], [Invoices] )
+		formatString: 0.0%
+		displayFolder: 5 Collections
+		lineageTag: 00452d41-324a-44c2-b3f6-baca96be6bad
+
+	measure 'Avg Days to Pay' = AVERAGE ( invoices[DaysToPay] )
+		formatString: #,0.0
+		displayFolder: 5 Collections
+		lineageTag: ddd83796-6f5c-4905-91cd-4daf63a2e061
+
+	measure 'Excess Payments Amount' = CALCULATE ( SUM ( payments[Amount] ), payments[IsExcessPayment] = TRUE () )
+		formatString: #,0
+		displayFolder: 5 Collections
+		lineageTag: ca7d274a-c7f6-4c12-bb2d-d8de1160b91c
+
+	measure 'Avg Inventory Units' = CALCULATE ( AVERAGE ( inventory[InventoryUnits] ), TREATAS ( VALUES ( 'calendar'[MonthStart] ), inventory[MonthStart] ) )
+		formatString: #,0.0
+		displayFolder: 6 Inventory
+		lineageTag: ff3613ec-b272-48f7-ab3c-068d849cb439
+
+	measure 'Units Sold (Inventory Products)' = CALCULATE ( [Units Sold], KEEPFILTERS ( TREATAS ( VALUES ( inventory[ProductCode] ), products[ProductCode] ) ) )
+		formatString: #,0
+		displayFolder: 6 Inventory
+		lineageTag: 01393614-8850-4971-98cd-41c106110b06
+
+	measure 'Avg Monthly Units Sold' = AVERAGEX ( INTERSECT ( VALUES ( 'calendar'[MonthStart] ), ALL ( inventory[MonthStart] ) ), [Units Sold (Inventory Products)] )
+		formatString: #,0.0
+		displayFolder: 6 Inventory
+		lineageTag: 2e435fe6-f451-445b-a7e6-23a3e963be27
+
+	measure 'Inventory Cover (Months)' = DIVIDE ( SUMX ( VALUES ( inventory[ProductCode] ), [Avg Inventory Units] ), [Avg Monthly Units Sold] )
+		formatString: #,0.0
+		displayFolder: 6 Inventory
+		lineageTag: f2b41434-a35d-4b6e-a4ca-e5bd5fb8e204
+
+	measure 'Top 10 Customer Revenue' = IF ( [Customer Rank] <= 10, [Net Revenue] )
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: c3566e16-eba2-4ab8-8644-95e89a9936fd
+
+	measure 'Top 10 Product Revenue' = IF ( [Product Rank] <= 10, [Net Revenue] )
+		formatString: #,0
+		displayFolder: 3 Products
+		lineageTag: cc5f2dd9-6728-4847-8f0a-e7380b76abda
+
+	column Placeholder
+		dataType: string
+		lineageTag: b2dc42a5-b40a-4ecb-981f-fc932efc17d6
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

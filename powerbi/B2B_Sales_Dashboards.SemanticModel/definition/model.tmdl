@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["ProjectFolder","orders","order_items","products","invoices","payments","sales_targets","inventory","calendar","customers","_Measures"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode"]
+
+ref table ProjectFolder
+ref table orders
+ref table DateTableTemplate_655216e5-857f-43eb-a1a3-3c641ef1800a
+ref table LocalDateTable_fecb3a2e-30df-40dd-8a8b-096cf92cb00e
+ref table LocalDateTable_c564b7e5-4f1d-4747-86ab-163c224ebb3a
+ref table LocalDateTable_b5594065-8c7f-4401-a1f3-1d1cbfca0a83
+ref table order_items
+ref table products
+ref table invoices
+ref table LocalDateTable_e8c880c2-f7f8-40cb-a65f-b61b98620832
+ref table LocalDateTable_551e368a-2d10-4aa4-9cdd-49e1be0d26c9
+ref table payments
+ref table LocalDateTable_537117d1-2f3e-4093-a2ff-32f53b9574e6
+ref table sales_targets
+ref table LocalDateTable_3a051796-8624-491a-a259-5ab13dfb53b3
+ref table inventory
+ref table LocalDateTable_4f88b26b-c7c4-43a5-ad94-2ec8b62be99a
+ref table calendar
+ref table customers
+ref table _Measures
+
+ref cultureInfo en-US
+

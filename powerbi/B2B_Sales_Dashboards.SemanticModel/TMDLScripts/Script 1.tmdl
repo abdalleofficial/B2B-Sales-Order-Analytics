@@ -1,0 +1,235 @@
+createOrReplace
+
+	ref table _Measures
+
+		measure 'Net Revenue' = SUM ( order_items[NetAmount] )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Gross Sales' = SUM ( order_items[GrossAmount] )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Discount Amount' = SUM ( order_items[DiscountAmount] )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Discount Rate %' = DIVIDE ( [Discount Amount], [Gross Sales] )
+			formatString: 0.0%
+			displayFolder: 1 Sales
+
+		measure 'Total Cost' = SUM ( order_items[CostAmount] )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Gross Profit' = SUM ( order_items[GrossProfit] )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Net Revenue] )
+			formatString: 0.0%
+			displayFolder: 1 Sales
+
+		measure 'Orders' = DISTINCTCOUNT ( order_items[OrderID] )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Units Sold' = SUM ( order_items[Quantity] )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Order Lines' = COUNTROWS ( order_items )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Average Order Value' = DIVIDE ( [Net Revenue], [Orders] )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Lines per Order' = DIVIDE ( [Order Lines], [Orders] )
+			formatString: #,0.0
+			displayFolder: 1 Sales
+
+		measure 'Active Customers' = CALCULATE ( DISTINCTCOUNT ( orders[CustomerID] ), order_items )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Last Order Date' = CALCULATE ( MAX ( orders[OrderDate] ), REMOVEFILTERS () )
+			formatString: yyyy-mm-dd
+			displayFolder: 1 Sales
+
+		measure 'Net Revenue PY' = VAR MaxDate = [Last Order Date] RETURN CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'calendar'[Date] ), 'calendar'[Date] <= MaxDate ) ) )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Revenue YoY %' = VAR PY = [Net Revenue PY] RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( [Net Revenue] - PY, PY ) )
+			formatString: 0.0%
+			displayFolder: 1 Sales
+
+		measure 'Orders PY' = VAR MaxDate = [Last Order Date] RETURN CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( FILTER ( VALUES ( 'calendar'[Date] ), 'calendar'[Date] <= MaxDate ) ) )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Orders YoY %' = VAR PY = [Orders PY] RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( [Orders] - PY, PY ) )
+			formatString: 0.0%
+			displayFolder: 1 Sales
+
+		measure 'Net Revenue YTD' = TOTALYTD ( [Net Revenue], 'calendar'[Date] )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Target Revenue' = CALCULATE ( SUM ( sales_targets[TargetRevenue] ), TREATAS ( VALUES ( 'calendar'[MonthStart] ), sales_targets[MonthStart] ) )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Revenue in Target Months' = CALCULATE ( [Net Revenue], KEEPFILTERS ( TREATAS ( VALUES ( sales_targets[MonthStart] ), 'calendar'[MonthStart] ) ) )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Target Attainment %' = DIVIDE ( [Revenue in Target Months], [Target Revenue] )
+			formatString: 0.0%
+			displayFolder: 1 Sales
+
+		measure 'Variance to Target' = IF ( NOT ISBLANK ( [Target Revenue] ), [Revenue in Target Months] - [Target Revenue] )
+			formatString: #,0
+			displayFolder: 1 Sales
+
+		measure 'Revenue per Customer' = DIVIDE ( [Net Revenue], [Active Customers] )
+			formatString: #,0
+			displayFolder: 2 Customers
+
+		measure 'Orders per Customer' = DIVIDE ( [Orders], [Active Customers] )
+			formatString: #,0.0
+			displayFolder: 2 Customers
+
+		measure 'Revenue Share %' = DIVIDE ( [Net Revenue], CALCULATE ( [Net Revenue], ALLSELECTED () ) )
+			formatString: 0.0%
+			displayFolder: 2 Customers
+
+		measure 'New Customers' = VAR PeriodStart = MIN ( 'calendar'[Date] ) VAR PeriodEnd = MAX ( 'calendar'[Date] ) VAR FirstOrders = ADDCOLUMNS ( VALUES ( orders[CustomerID] ), "@First", CALCULATE ( MIN ( orders[OrderDate] ), REMOVEFILTERS ( 'calendar' ) ) ) RETURN COUNTROWS ( FILTER ( FirstOrders, [@First] >= PeriodStart && [@First] <= PeriodEnd ) )
+			formatString: #,0
+			displayFolder: 2 Customers
+
+		measure 'Customers (all)' = COUNTROWS ( customers )
+			formatString: #,0
+			displayFolder: 2 Customers
+
+		measure 'At-Risk Customers' = CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "At risk (were frequent)" )
+			formatString: #,0
+			displayFolder: 2 Customers
+
+		measure 'Champion Customers' = CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "Champions" )
+			formatString: #,0
+			displayFolder: 2 Customers
+
+		measure 'Customer Rank' = IF ( HASONEVALUE ( customers[CustomerName] ), RANKX ( ALLSELECTED ( customers[CustomerName] ), [Net Revenue], , DESC, DENSE ) )
+			formatString: #,0
+			displayFolder: 2 Customers
+
+		measure 'Product Rank' = IF ( HASONEVALUE ( products[ProductName] ), RANKX ( ALLSELECTED ( products[ProductName] ), [Net Revenue], , DESC, DENSE ) )
+			formatString: #,0
+			displayFolder: 3 Products
+
+		measure 'Average Selling Price' = DIVIDE ( [Net Revenue], [Units Sold] )
+			formatString: #,0
+			displayFolder: 3 Products
+
+		measure 'Off-Catalogue Lines %' = DIVIDE ( CALCULATE ( [Order Lines], order_items[IsOffCatalogPrice] = TRUE () ), [Order Lines] )
+			formatString: 0.0%
+			displayFolder: 3 Products
+
+		measure 'Retired SKU Revenue' = CALCULATE ( [Net Revenue], order_items[IsRetiredSKU] = TRUE () )
+			formatString: #,0
+			displayFolder: 3 Products
+
+		measure 'Discounted Lines %' = DIVIDE ( CALCULATE ( [Order Lines], order_items[DiscountPct] > 0 ), [Order Lines] )
+			formatString: 0.0%
+			displayFolder: 3 Products
+
+		measure 'Total Orders' = COUNTROWS ( orders )
+			formatString: #,0
+			displayFolder: 4 Orders
+
+		measure 'Delivered Orders' = CALCULATE ( COUNTROWS ( orders ), orders[Status] = "Delivered" )
+			formatString: #,0
+			displayFolder: 4 Orders
+
+		measure 'In-Transit Orders' = CALCULATE ( COUNTROWS ( orders ), orders[Status] = "Shipped" )
+			formatString: #,0
+			displayFolder: 4 Orders
+
+		measure 'Processing Orders' = CALCULATE ( COUNTROWS ( orders ), orders[Status] = "Processing" )
+			formatString: #,0
+			displayFolder: 4 Orders
+
+		measure 'Open Orders' = [In-Transit Orders] + [Processing Orders]
+			formatString: #,0
+			displayFolder: 4 Orders
+
+		measure 'Delivered %' = DIVIDE ( [Delivered Orders], [Total Orders] )
+			formatString: 0.0%
+			displayFolder: 4 Orders
+
+		measure 'Avg Days to Ship' = AVERAGE ( orders[DaysToShip] )
+			formatString: #,0.0
+			displayFolder: 4 Orders
+
+		measure 'Avg Transit Days' = AVERAGE ( orders[DeliveryDays] )
+			formatString: #,0.0
+			displayFolder: 4 Orders
+
+		measure 'Avg Order-to-Delivery Days' = AVERAGE ( orders[OrderToDeliveryDays] )
+			formatString: #,0.0
+			displayFolder: 4 Orders
+
+		measure 'Invoiced Amount' = SUM ( invoices[InvoiceAmount] )
+			formatString: #,0
+			displayFolder: 5 Collections
+
+		measure 'Collected Amount' = SUM ( invoices[AmountPaid] )
+			formatString: #,0
+			displayFolder: 5 Collections
+
+		measure 'Outstanding Amount' = SUM ( invoices[Outstanding] )
+			formatString: #,0
+			displayFolder: 5 Collections
+
+		measure 'Collection Rate %' = DIVIDE ( [Collected Amount], [Invoiced Amount] )
+			formatString: 0.0%
+			displayFolder: 5 Collections
+
+		measure 'Invoices' = COUNTROWS ( invoices )
+			formatString: #,0
+			displayFolder: 5 Collections
+
+		measure 'Unpaid Invoices' = CALCULATE ( COUNTROWS ( invoices ), invoices[PaymentStatus] = "Unpaid" )
+			formatString: #,0
+			displayFolder: 5 Collections
+
+		measure 'Unpaid Invoices %' = DIVIDE ( [Unpaid Invoices], [Invoices] )
+			formatString: 0.0%
+			displayFolder: 5 Collections
+
+		measure 'Avg Days to Pay' = AVERAGE ( invoices[DaysToPay] )
+			formatString: #,0.0
+			displayFolder: 5 Collections
+
+		measure 'Excess Payments Amount' = CALCULATE ( SUM ( payments[Amount] ), payments[IsExcessPayment] = TRUE () )
+			formatString: #,0
+			displayFolder: 5 Collections
+
+		measure 'Avg Inventory Units' = CALCULATE ( AVERAGE ( inventory[InventoryUnits] ), TREATAS ( VALUES ( 'calendar'[MonthStart] ), inventory[MonthStart] ) )
+			formatString: #,0.0
+			displayFolder: 6 Inventory
+
+		measure 'Units Sold (Inventory Products)' = CALCULATE ( [Units Sold], KEEPFILTERS ( TREATAS ( VALUES ( inventory[ProductCode] ), products[ProductCode] ) ) )
+			formatString: #,0
+			displayFolder: 6 Inventory
+
+		measure 'Avg Monthly Units Sold' = AVERAGEX ( VALUES ( 'calendar'[MonthStart] ), [Units Sold (Inventory Products)] )
+			formatString: #,0.0
+			displayFolder: 6 Inventory
+
+		measure 'Inventory Cover (Months)' = DIVIDE ( [Avg Inventory Units], [Avg Monthly Units Sold] )
+			formatString: #,0.0
+			displayFolder: 6 Inventory

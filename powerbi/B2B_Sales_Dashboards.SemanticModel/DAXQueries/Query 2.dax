@@ -1,0 +1,6 @@
+DEFINE
+MEASURE '_Measures'[Revenue YoY %] = VAR SelYr = IF ( HASONEVALUE ( 'calendar'[Year] ), VALUES ( 'calendar'[Year] ), YEAR ( [Last Order Date] ) ) VAR Cur = CALCULATE ( [Net Revenue], 'calendar'[Year] = SelYr ) VAR PY = CALCULATE ( [Net Revenue PY], 'calendar'[Year] = SelYr ) RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( Cur - PY, PY ) )
+MEASURE '_Measures'[Orders YoY %] = VAR SelYr = IF ( HASONEVALUE ( 'calendar'[Year] ), VALUES ( 'calendar'[Year] ), YEAR ( [Last Order Date] ) ) VAR Cur = CALCULATE ( [Orders], 'calendar'[Year] = SelYr ) VAR PY = CALCULATE ( [Orders PY], 'calendar'[Year] = SelYr ) RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( Cur - PY, PY ) )
+
+EVALUATE
+ROW ( "Revenue YoY % (latest year)", [Revenue YoY %], "Orders YoY % (latest year)", [Orders YoY %] )

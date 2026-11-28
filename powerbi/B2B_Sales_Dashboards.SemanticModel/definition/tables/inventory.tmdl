@@ -1,0 +1,65 @@
+table inventory
+	lineageTag: 90d43c0e-b3e8-4aa0-80e9-3920c980973f
+
+	column ProductCode
+		dataType: string
+		lineageTag: 7f5ee90b-5ca8-4235-81a0-d76c48d9a3fc
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 7026fcc2-e27d-40c8-8251-7eda2cbb49e2
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2309f3e9-f43a-4523-babf-f5d88358e5bb
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		variation Variation
+			isDefault
+			relationship: 3cd2e38b-0b8f-45ca-ba2d-bd71475113f4
+			defaultHierarchy: LocalDateTable_4f88b26b-c7c4-43a5-ad94-2ec8b62be99a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: string
+		lineageTag: 403ec199-c4f5-45e6-a321-56351b0974d5
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryUnits
+		dataType: int64
+		formatString: 0
+		lineageTag: 84315561-68a8-4fd2-bb82-7dc80cd587b4
+		summarizeBy: sum
+		sourceColumn: InventoryUnits
+
+		annotation SummarizationSetBy = Automatic
+
+	partition inventory = m
+		mode: import
+		source =
+				let
+				    Source   = Csv.Document(File.Contents(ProjectFolder & "\data\processed\inventory.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers  = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks   = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed    = Table.TransformColumnTypes(Blanks, {{"ProductCode", type text}, {"ProductName", type text}, {"MonthStart", type date}, {"Month", type text}, {"InventoryUnits", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

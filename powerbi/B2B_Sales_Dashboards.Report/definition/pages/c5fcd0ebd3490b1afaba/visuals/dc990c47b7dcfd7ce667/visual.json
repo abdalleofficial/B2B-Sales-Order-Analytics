@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "dc990c47b7dcfd7ce667",
+  "position": {
+    "x": 1536,
+    "y": 104,
+    "z": 10000,
+    "height": 120,
+    "width": 362,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Order-to-Delivery Days"
+                }
+              },
+              "queryRef": "_Measures.Avg Order-to-Delivery Days",
+              "nativeQueryRef": "Avg Order-to-Delivery Days"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
