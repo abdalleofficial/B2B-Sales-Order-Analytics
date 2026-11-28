@@ -1,0 +1,187 @@
+// =====================================================================
+// B2B Sales & Order Management – DAX measures
+// ---------------------------------------------------------------------
+// HOW TO USE (Power BI Desktop):
+//   1. Load the tables and create the relationships first (see
+//      POWERBI_BUILD_GUIDE.md, steps 1–3).
+//   2. Open DAX query view (left-hand toolbar, the "DAX" icon).
+//   3. Paste this whole file and click "Run" – the result row at the
+//      bottom shows the headline numbers; compare them with the
+//      "expected" values in the guide.
+//   4. Click "Update model with changes" (above the DEFINE line) to
+//      save all measures into the _Measures table.
+//
+// Conventions: revenue = net of discount; region = customer's region.
+// Revenue measures use order_items so that product filters work.
+// =====================================================================
+
+DEFINE
+
+// ---------- 1. Sales overview ----------------------------------------
+MEASURE '_Measures'[Net Revenue] = SUM ( order_items[NetAmount] )
+MEASURE '_Measures'[Gross Sales] = SUM ( order_items[GrossAmount] )
+MEASURE '_Measures'[Discount Amount] = SUM ( order_items[DiscountAmount] )
+MEASURE '_Measures'[Discount Rate %] = DIVIDE ( [Discount Amount], [Gross Sales] )
+MEASURE '_Measures'[Total Cost] = SUM ( order_items[CostAmount] )
+MEASURE '_Measures'[Gross Profit] = SUM ( order_items[GrossProfit] )
+MEASURE '_Measures'[Gross Margin %] = DIVIDE ( [Gross Profit], [Net Revenue] )
+MEASURE '_Measures'[Orders] = DISTINCTCOUNT ( order_items[OrderID] )
+MEASURE '_Measures'[Units Sold] = SUM ( order_items[Quantity] )
+MEASURE '_Measures'[Order Lines] = COUNTROWS ( order_items )
+MEASURE '_Measures'[Average Order Value] = DIVIDE ( [Net Revenue], [Orders] )
+MEASURE '_Measures'[Lines per Order] = DIVIDE ( [Order Lines], [Orders] )
+// Customers who bought in the current filter (works with product filters too)
+MEASURE '_Measures'[Active Customers] =
+    CALCULATE ( DISTINCTCOUNT ( orders[CustomerID] ), order_items )
+
+// Last date with orders – used so that partial years compare like for like
+MEASURE '_Measures'[Last Order Date] =
+    CALCULATE ( MAX ( orders[OrderDate] ), REMOVEFILTERS () )
+
+MEASURE '_Measures'[Net Revenue PY] =
+    VAR LastDate = [Last Order Date]
+    RETURN
+        CALCULATE (
+            [Net Revenue],
+            SAMEPERIODLASTYEAR (
+                FILTER ( VALUES ( 'calendar'[Date] ), 'calendar'[Date] <= LastDate )
+            )
+        )
+MEASURE '_Measures'[Revenue YoY %] =
+    VAR PY = [Net Revenue PY]
+    RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( [Net Revenue] - PY, PY ) )
+MEASURE '_Measures'[Orders PY] =
+    VAR LastDate = [Last Order Date]
+    RETURN
+        CALCULATE (
+            [Orders],
+            SAMEPERIODLASTYEAR (
+                FILTER ( VALUES ( 'calendar'[Date] ), 'calendar'[Date] <= LastDate )
+            )
+        )
+MEASURE '_Measures'[Orders YoY %] =
+    VAR PY = [Orders PY]
+    RETURN IF ( NOT ISBLANK ( PY ), DIVIDE ( [Orders] - PY, PY ) )
+MEASURE '_Measures'[Net Revenue YTD] = TOTALYTD ( [Net Revenue], 'calendar'[Date] )
+
+// Targets: sales_targets has one row per month and is matched to the
+// calendar by MonthStart (no relationship needed). Two months have no target,
+// so attainment only compares months that have one.
+MEASURE '_Measures'[Target Revenue] =
+    CALCULATE (
+        SUM ( sales_targets[TargetRevenue] ),
+        TREATAS ( VALUES ( 'calendar'[MonthStart] ), sales_targets[MonthStart] )
+    )
+MEASURE '_Measures'[Revenue in Target Months] =
+    CALCULATE (
+        [Net Revenue],
+        KEEPFILTERS ( TREATAS ( VALUES ( sales_targets[MonthStart] ), 'calendar'[MonthStart] ) )
+    )
+MEASURE '_Measures'[Target Attainment %] =
+    DIVIDE ( [Revenue in Target Months], [Target Revenue] )
+MEASURE '_Measures'[Variance to Target] =
+    IF ( NOT ISBLANK ( [Target Revenue] ), [Revenue in Target Months] - [Target Revenue] )
+
+// ---------- 2. Customers ---------------------------------------------
+MEASURE '_Measures'[Revenue per Customer] = DIVIDE ( [Net Revenue], [Active Customers] )
+MEASURE '_Measures'[Orders per Customer] = DIVIDE ( [Orders], [Active Customers] )
+// Share of the total shown in the visual (e.g. a customer's share of all revenue)
+MEASURE '_Measures'[Revenue Share %] =
+    DIVIDE ( [Net Revenue], CALCULATE ( [Net Revenue], ALLSELECTED () ) )
+// Customers whose first-ever order falls in the selected period.
+// The data starts in Jan 2025, so early 2025 shows almost everyone as "new".
+MEASURE '_Measures'[New Customers] =
+    VAR PeriodStart = MIN ( 'calendar'[Date] )
+    VAR PeriodEnd = MAX ( 'calendar'[Date] )
+    VAR FirstOrders =
+        ADDCOLUMNS (
+            VALUES ( orders[CustomerID] ),
+            "@First", CALCULATE ( MIN ( orders[OrderDate] ), REMOVEFILTERS ( 'calendar' ) )
+        )
+    RETURN
+        COUNTROWS ( FILTER ( FirstOrders, [@First] >= PeriodStart && [@First] <= PeriodEnd ) )
+MEASURE '_Measures'[Customers (all)] = COUNTROWS ( customers )
+MEASURE '_Measures'[At-Risk Customers] =
+    CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "At risk (were frequent)" )
+MEASURE '_Measures'[Champion Customers] =
+    CALCULATE ( COUNTROWS ( customers ), customers[RFMGroup] = "Champions" )
+MEASURE '_Measures'[Customer Rank] =
+    IF (
+        HASONEVALUE ( customers[CustomerName] ),
+        RANKX ( ALLSELECTED ( customers[CustomerName] ), [Net Revenue], , DESC, DENSE )
+    )
+
+// ---------- 3. Products ----------------------------------------------
+MEASURE '_Measures'[Product Rank] =
+    IF (
+        HASONEVALUE ( products[ProductName] ),
+        RANKX ( ALLSELECTED ( products[ProductName] ), [Net Revenue], , DESC, DENSE )
+    )
+MEASURE '_Measures'[Average Selling Price] = DIVIDE ( [Net Revenue], [Units Sold] )
+MEASURE '_Measures'[Off-Catalogue Lines %] =
+    DIVIDE (
+        CALCULATE ( [Order Lines], order_items[IsOffCatalogPrice] = TRUE () ),
+        [Order Lines]
+    )
+MEASURE '_Measures'[Retired SKU Revenue] =
+    CALCULATE ( [Net Revenue], order_items[IsRetiredSKU] = TRUE () )
+MEASURE '_Measures'[Discounted Lines %] =
+    DIVIDE ( CALCULATE ( [Order Lines], order_items[DiscountPct] > 0 ), [Order Lines] )
+
+// ---------- 4. Orders & fulfilment (order grain) ---------------------
+MEASURE '_Measures'[Total Orders] = COUNTROWS ( orders )
+MEASURE '_Measures'[Delivered Orders] = CALCULATE ( COUNTROWS ( orders ), orders[Status] = "Delivered" )
+MEASURE '_Measures'[In-Transit Orders] = CALCULATE ( COUNTROWS ( orders ), orders[Status] = "Shipped" )
+MEASURE '_Measures'[Processing Orders] = CALCULATE ( COUNTROWS ( orders ), orders[Status] = "Processing" )
+MEASURE '_Measures'[Open Orders] = [In-Transit Orders] + [Processing Orders]
+MEASURE '_Measures'[Delivered %] = DIVIDE ( [Delivered Orders], [Total Orders] )
+MEASURE '_Measures'[Avg Days to Ship] = AVERAGE ( orders[DaysToShip] )
+MEASURE '_Measures'[Avg Transit Days] = AVERAGE ( orders[DeliveryDays] )
+MEASURE '_Measures'[Avg Order-to-Delivery Days] = AVERAGE ( orders[OrderToDeliveryDays] )
+
+// ---------- 5. Collections -------------------------------------------
+MEASURE '_Measures'[Invoiced Amount] = SUM ( invoices[InvoiceAmount] )
+MEASURE '_Measures'[Collected Amount] = SUM ( invoices[AmountPaid] )
+MEASURE '_Measures'[Outstanding Amount] = SUM ( invoices[Outstanding] )
+MEASURE '_Measures'[Collection Rate %] = DIVIDE ( [Collected Amount], [Invoiced Amount] )
+MEASURE '_Measures'[Invoices] = COUNTROWS ( invoices )
+MEASURE '_Measures'[Unpaid Invoices] =
+    CALCULATE ( COUNTROWS ( invoices ), invoices[PaymentStatus] = "Unpaid" )
+MEASURE '_Measures'[Unpaid Invoices %] = DIVIDE ( [Unpaid Invoices], [Invoices] )
+MEASURE '_Measures'[Avg Days to Pay] = AVERAGE ( invoices[DaysToPay] )
+MEASURE '_Measures'[Excess Payments Amount] =
+    CALCULATE ( SUM ( payments[Amount] ), payments[IsExcessPayment] = TRUE () )
+
+// ---------- 6. Inventory (2025 only, 24 products) --------------------
+// inventory is matched to the calendar by MonthStart (no relationship needed)
+MEASURE '_Measures'[Avg Inventory Units] =
+    CALCULATE (
+        AVERAGE ( inventory[InventoryUnits] ),
+        TREATAS ( VALUES ( 'calendar'[MonthStart] ), inventory[MonthStart] )
+    )
+// Units sold, restricted to products that have inventory data
+MEASURE '_Measures'[Units Sold (Inventory Products)] =
+    CALCULATE (
+        [Units Sold],
+        KEEPFILTERS ( TREATAS ( VALUES ( inventory[ProductCode] ), products[ProductCode] ) )
+    )
+MEASURE '_Measures'[Avg Monthly Units Sold] =
+    AVERAGEX ( VALUES ( 'calendar'[MonthStart] ), [Units Sold (Inventory Products)] )
+MEASURE '_Measures'[Inventory Cover (Months)] =
+    DIVIDE ( [Avg Inventory Units], [Avg Monthly Units Sold] )
+
+// ---------- Check: compare with the expected values in the guide -----
+EVALUATE
+ROW (
+    "Net Revenue", [Net Revenue],
+    "Gross Profit", [Gross Profit],
+    "Gross Margin %", [Gross Margin %],
+    "Discount Amount", [Discount Amount],
+    "Orders", [Orders],
+    "Active Customers", [Active Customers],
+    "Units Sold", [Units Sold],
+    "Average Order Value", [Average Order Value],
+    "Collection Rate %", [Collection Rate %],
+    "Outstanding Amount", [Outstanding Amount],
+    "Avg Order-to-Delivery Days", [Avg Order-to-Delivery Days]
+)
