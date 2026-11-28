@@ -1,0 +1,65 @@
+area,check,rows_affected,rows_checked,pct_affected,detail
+Orders,Columns only in ORDERS_2025,2,15,13.33,"LegacyRef, SourceFile"
+Orders,OrderIDs in both 2025 and 2026 sheets,0,30080,0.0,
+Orders,Duplicate OrderID after stacking,0,30080,0.0,
+Orders,Orders missing from dim_order,0,30080,0.0,
+Orders,Unparseable OrderDate,0,30080,0.0,range 2025-01-01 to 2026-10-31
+Orders,OrderTotal <= 0 or missing,0,30080,0.0,
+Orders,OrderChannel stored as codes (no lookup table),30080,30080,100.0,"codes: 10, 20, 30, 40"
+Orders,OrderNotes missing,10193,30080,33.89,free text - not needed for analysis
+Orders,GiftMessage missing,30080,30080,100.0,empty column - drop
+Customers,Test / dummy customer records,1,401,0.25,9999 TEST ACCOUNT
+Orders,Orders placed by test accounts,0,30080,0.0,
+Workbook,Rows containing TEST/DO NOT USE in 'CUST_MASTER',1,401,0.25,
+Workbook,Rows containing TEST/DO NOT USE in 'products',1,63,1.59,
+Customers,Duplicate CustomerID,0,401,0.0,
+Customers,Duplicate CustomerName,0,401,0.0,
+Customers,Order CustomerName not in CUST_MASTER,0,30080,0.0,"orders link to customers by NAME, not ID"
+Customers,AddressID not found in Address sheet,1,401,0.25,
+Customers,Contacts whose CustomerID is not in CUST_MASTER,0,1014,0.0,
+Geography,CustomerCity not in cities sheet,0,30080,0.0,
+Geography,ShipToCity not in cities sheet,0,30080,0.0,
+Geography,BillToCity not in cities sheet,0,30080,0.0,
+Geography,RegionName disagrees with CustomerCity's region,0,30080,0.0,
+Geography,ShipToCity differs from CustomerCity,28570,30080,94.98,informational - decides which city defines 'region'
+Products,Duplicate ProductName in products,2,63,3.17,HOM-006 Kitchen M006; ELE-020 Audio M020; ELE-901 Audio M020; HOM-902 Kitchen M006
+Products,Products with missing UnitPrice,2,63,3.17,"ELE-901, HOM-902"
+Lines,Duplicate LineID,0,78108,0.0,
+Lines,Line OrderID not in orders,0,78108,0.0,
+Orders,Orders with no line items,0,30080,0.0,
+Lines,Retired SKUs (ProductName not in products),1144,78108,1.46,"Legacy Widget X9, Old Model A0, Retired Cable Z1"
+Lines,Quantity <= 0,0,78108,0.0,
+Lines,UnitPrice <= 0,0,78108,0.0,
+Lines,UnitCost above UnitPrice (loss-making line),0,78108,0.0,
+Lines,Off-catalog UnitPrice (differs from products.UnitPrice),6896,76964,8.96,
+Lines,Lines with a discount,38791,78108,49.66,DiscountPct range 0.0-0.15 (fraction)
+Lines,"LineTotal ignores discount (equals gross, discount > 0)",38791,38791,100.0,
+Lines,LineTotal matches neither gross nor net value,0,78108,0.0,
+Lines,Revenue overstated by ignoring discounts (currency units),9862895,198819925,4.96,"affected = amount, checked = total LineTotal"
+Orders,OrderTotal differs from sum of LineTotal,0,30080,0.0,
+Shipments,Sheet1 is an exact copy of shipments,31875,31875,100.0,drop Sheet1
+Shipments,Duplicate ShipmentID,0,31875,0.0,
+Shipments,Shipment OrderID not in orders,0,31875,0.0,
+Shipments,"Near-duplicate shipments (same order & mode, +1 day)",3742,31875,11.74,
+Shipments,Orders with more than one shipment,3742,28133,13.3,
+Shipments,Missing DeliveryDate,2996,31875,9.4,
+Shipments,Missing DeliveryDate on 'Delivered' orders,0,28879,0.0,
+Shipments,Missing DeliveryDate on 'Shipped' orders,2996,2996,100.0,expected: still in transit
+Shipments,DeliveryDate before ShipDate,0,31875,0.0,
+Shipments,ShipDate before OrderDate,0,31875,0.0,
+Orders,Orders with no shipment record,1947,30080,6.47,by status: {'Processing': 1947}
+Invoices,Duplicate InvoiceID,0,25499,0.0,
+Invoices,Invoice OrderID not in orders,0,25499,0.0,
+Orders,Orders with no invoice,4581,30080,15.23,"by status: {'Shipped': 2634, 'Processing': 1947}"
+Invoices,Invoice Amount differs from OrderTotal,0,25499,0.0,
+Payments,Payment InvoiceID not in invoices,0,24339,0.0,
+Payments,Unpaid invoices (no payment),3067,25499,12.03,
+Payments,Over-paid invoices (payments > amount),1907,25499,7.48,
+Payments,Part-paid invoices (0 < payments < amount),0,25499,0.0,
+Payments,Invoices with more than one payment,1907,25499,7.48,
+Invoices,invoice_lines InvoiceID not in invoices,0,66215,0.0,
+Targets,Order months with no sales target,2,22,9.09,"2025-01, 2025-08"
+Inventory,Products with inventory data,24,63,38.1,months covered: 2025-01 to 2025-12
+Inventory,Blank rows (no ProductName),2,26,7.69,
+Inventory,Inventory ProductName not in products,0,24,0.0,
+Inventory,Empty unnamed columns,1,14,7.14,

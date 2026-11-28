@@ -1,0 +1,2 @@
+RejectReason,CustomerID,CustomerName,Segment,AddressID,AccountManager,PaymentTerms,hash_key,source_id
+Test / dummy account,9999,TEST ACCOUNT,SMB,,TEST,Prepaid,,

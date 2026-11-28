@@ -1,0 +1,25 @@
+sheet,rows,columns,column_names,empty_columns,missing_cells,missing_pct,duplicate_rows
+Address,466,3,"AddressID, Street, CityName",0,0,0.0,0
+CAMPAIGN_LOG,140,9,"CampaignName, Channel, StartDate, EndDate, Budget, Date, Impressions, Clicks, Spend",0,0,0.0,0
+CUST_MASTER,401,8,"CustomerID, CustomerName, Segment, AddressID, AccountManager, PaymentTerms, hash_key, source_id",0,3,0.09,0
+INVOICES,25499,5,"InvoiceID, OrderID, CustomerName, InvoiceDate, Amount",0,0,0.0,0
+ORDERS_2025,16365,15,"OrderID, LegacyRef, CustomerName, CustomerCity, RegionName, ShipToCity, BillToCity, OrderDate, OrderChannel, Status, Priority, OrderTotal, OrderNotes, GiftMessage, SourceFile",1,21952,8.94,0
+ORDERS_2026,13715,13,"OrderID, CustomerName, CustomerCity, RegionName, ShipToCity, BillToCity, OrderDate, OrderChannel, Status, Priority, OrderTotal, OrderNotes, GiftMessage",1,18321,10.28,0
+Sheet1,31875,5,"ShipmentID, OrderID, ShipMode, ShipDate, DeliveryDate",0,2996,1.88,0
+campaign_skus,6,2,"CampaignName, PromotedSKUs",0,0,0.0,0
+cities,20,2,"CityName, RegionName",0,0,0.0,0
+customer_contacts,1014,4,"CustomerID, ContactName, Email, IsPrimary",0,0,0.0,2
+dim_order,30080,1,OrderID,0,0,0.0,0
+exchange_rates,12,3,"Currency, Rate, Date",0,0,0.0,0
+inventory,26,14,"ProductName, 2025-01, 2025-02, 2025-03, 2025-04, 2025-05, 2025-06, 2025-07, 2025-08, 2025-09, 2025-10, 2025-11, 2025-12, Unnamed: 13",0,39,10.71,0
+invoice_lines,66215,4,"InvoiceLineID, InvoiceID, ProductName, Amount",0,0,0.0,0
+order_line_items,78108,8,"LineID, OrderID, ProductName, Quantity, UnitPrice, UnitCost, DiscountPct, LineTotal",0,0,0.0,0
+payments,24339,5,"PaymentID, InvoiceID, CustomerName, PayDate, Amount",0,0,0.0,0
+products,63,9,"ProductCode, ProductName, Brand, SubcategoryName, UnitPrice, PrimarySupplier, ProductDescription, hash_key, source_id",0,12,2.12,0
+regions,5,1,RegionName,0,0,0.0,0
+sales_targets,20,2,"Period, TargetRevenue",0,0,0.0,0
+security,5,2,"UserEmail, Region",0,0,0.0,0
+shipments,31875,5,"ShipmentID, OrderID, ShipMode, ShipDate, DeliveryDate",0,2996,1.88,0
+subcategories,18,1,CategorySubcategory,0,0,0.0,0
+user_details,400,3,"UserID, CreditLimit, Phone",0,0,0.0,0
+_README,7,2,"Item, Detail",0,0,0.0,0

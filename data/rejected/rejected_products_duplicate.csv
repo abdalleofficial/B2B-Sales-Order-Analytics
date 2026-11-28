@@ -1,0 +1,3 @@
+RejectReason,ProductCode,ProductName,Brand,SubcategoryName,UnitPrice,PrimarySupplier,ProductDescription,hash_key,source_id
+Duplicate ProductName without a price,ELE-901,Audio M020,,Audio,,,,,SAP-099001
+Duplicate ProductName without a price,HOM-902,Kitchen M006,,Kitchen,,,,,SAP-099002

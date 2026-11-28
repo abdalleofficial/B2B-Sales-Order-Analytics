@@ -1,0 +1,2 @@
+RejectReason,ProductCode,ProductName,Brand,SubcategoryName,UnitPrice,PrimarySupplier,ProductDescription,hash_key,source_id
+Test / DO NOT USE product,ZZZ-000,DO NOT USE,TEST,TEST,0.0,TEST,"Test product, exclude from the model.",,
